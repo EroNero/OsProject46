@@ -1,0 +1,340 @@
+$ make run
+[     3.956 ms] [SISTEM ] tampon A boyut 22
+[     4.136 ms] [SISTEM ] tampon B boyut 12
+[     4.138 ms] [SISTEM ] P1>A 2 ms
+[     4.138 ms] [SISTEM ] P2>A 3 ms
+[     4.139 ms] [SISTEM ] P3>B 2 ms
+[     4.140 ms] [SISTEM ] A>C1 2 ms
+[     4.140 ms] [SISTEM ] B>C2 3 ms
+[     4.141 ms] [SISTEM ] B>C3>A 2 ms
+[     4.141 ms] [SISTEM ] süre 20 sn, iç içe kilit kapalı
+[     4.142 ms] [SISTEM ] yapısal analiz: tamponlar arasında döngü yok
+[     4.335 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[     4.340 ms] [URETIM ] P1, A tamponuna 1000001 ekledi [1/22]
+[     4.814 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[     4.822 ms] [KILIT  ] İş parçacığı P2, A kilidini bekliyor
+[     4.848 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[     4.850 ms] [URETIM ] P2, A tamponuna 2000001 ekledi [2/22]
+[     4.850 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[     4.856 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[     4.884 ms] [URETIM ] P3, B tamponuna 3000001 ekledi [1/12]
+[     5.241 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[     5.254 ms] [KILIT  ] İş parçacığı C2, B kilidini bekliyor
+[     5.290 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[     5.292 ms] [TUKETIM] C2, B tamponundan 3000001 aldı [0/12]
+[     5.293 ms] [KILIT  ] İş parçacığı C2, B kilidini bıraktı
+[     5.304 ms] [KILIT  ] İş parçacığı C3, B kilidini bekliyor
+[     5.333 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[     5.335 ms] [KILIT  ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[     5.807 ms] [KILIT  ] İş parçacığı C1, A kilidini bekliyor
+[     5.819 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[     5.820 ms] [TUKETIM] C1, A tamponundan 1000001 aldı [1/22]
+[     5.821 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[     6.917 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[     6.920 ms] [URETIM ] P1, A tamponuna 1000002 ekledi [2/22]
+[     6.921 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[     7.423 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[     7.428 ms] [URETIM ] P3, B tamponuna 3000002 ekledi [1/12]
+[     7.453 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[     7.465 ms] [KILIT  ] İş parçacığı C3 uyandı, B kilidini geri aldı
+[     7.468 ms] [TUKETIM] C3, B tamponundan 3000002 aldı [0/12]
+[     7.468 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[     7.935 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[     8.247 ms] [TUKETIM] C1, A tamponundan 2000001 aldı [1/22]
+[     8.249 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[     8.255 ms] [KILIT  ] İş parçacığı P2, A kilidini bekliyor
+[     8.259 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[     8.260 ms] [URETIM ] P2, A tamponuna 2000002 ekledi [2/22]
+[     8.261 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[     8.373 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[     8.375 ms] [KILIT  ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[     9.528 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[     9.533 ms] [URETIM ] P1, A tamponuna 1000003 ekledi [3/22]
+[     9.533 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[     9.546 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[     9.548 ms] [URETIM ] P3, B tamponuna 3000003 ekledi [1/12]
+[     9.554 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[     9.558 ms] [URETIM ] C3, A tamponuna 3000002 ekledi [4/22]
+[    10.217 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    10.219 ms] [KILIT  ] İş parçacığı C3, B kilidini bekliyor
+[    10.227 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    10.267 ms] [KILIT  ] İş parçacığı C2 uyandı, B kilidini geri aldı
+[    10.270 ms] [TUKETIM] C2, B tamponundan 3000003 aldı [0/12]
+[    10.271 ms] [KILIT  ] İş parçacığı C2, B kilidini bıraktı
+[    10.302 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    10.671 ms] [KILIT  ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    10.679 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    10.684 ms] [TUKETIM] C1, A tamponundan 1000002 aldı [3/22]
+[    10.685 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    11.339 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    11.342 ms] [URETIM ] P2, A tamponuna 2000003 ekledi [4/22]
+[    11.342 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    11.815 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    11.820 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    11.821 ms] [URETIM ] P1, A tamponuna 1000004 ekledi [5/22]
+[    11.822 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    12.359 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    12.362 ms] [URETIM ] P3, B tamponuna 3000004 ekledi [1/12]
+[    12.391 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    12.398 ms] [KILIT  ] İş parçacığı C3 uyandı, B kilidini geri aldı
+[    12.819 ms] [TUKETIM] C3, B tamponundan 3000004 aldı [0/12]
+[    12.821 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    12.823 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    12.827 ms] [TUKETIM] C1, A tamponundan 2000002 aldı [4/22]
+[    12.828 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    13.370 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[    13.372 ms] [KILIT  ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    13.900 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    13.902 ms] [URETIM ] P1, A tamponuna 1000005 ekledi [5/22]
+[    13.903 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    14.476 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    14.479 ms] [URETIM ] P3, B tamponuna 3000005 ekledi [1/12]
+[    14.499 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    14.513 ms] [KILIT  ] İş parçacığı C2 uyandı, B kilidini geri aldı
+[    14.794 ms] [TUKETIM] C2, B tamponundan 3000005 aldı [0/12]
+[    14.796 ms] [KILIT  ] İş parçacığı C2, B kilidini bıraktı
+[    14.903 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    14.905 ms] [URETIM ] C3, A tamponuna 3000004 ekledi [6/22]
+[    14.906 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    14.907 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    14.908 ms] [KILIT  ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    15.206 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    15.227 ms] [URETIM ] P2, A tamponuna 2000004 ekledi [7/22]
+[    15.229 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    15.235 ms] [KILIT  ] İş parçacığı C1, A kilidini bekliyor
+[    15.238 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    15.240 ms] [TUKETIM] C1, A tamponundan 1000003 aldı [6/22]
+[    15.241 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    15.982 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    16.270 ms] [URETIM ] P1, A tamponuna 1000006 ekledi [7/22]
+[    16.272 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    16.579 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    16.581 ms] [URETIM ] P3, B tamponuna 3000006 ekledi [1/12]
+[    16.602 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    16.613 ms] [KILIT  ] İş parçacığı C3 uyandı, B kilidini geri aldı
+[    16.616 ms] [TUKETIM] C3, B tamponundan 3000006 aldı [0/12]
+[    16.616 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    17.321 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    17.324 ms] [TUKETIM] C1, A tamponundan 3000002 aldı [6/22]
+[    17.325 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    17.880 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[    17.882 ms] [KILIT  ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    18.305 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    18.308 ms] [URETIM ] P2, A tamponuna 2000005 ekledi [7/22]
+[    18.642 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    18.650 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    18.678 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    18.681 ms] [URETIM ] P1, A tamponuna 1000007 ekledi [8/22]
+[    18.682 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    18.686 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    18.689 ms] [URETIM ] P3, B tamponuna 3000007 ekledi [1/12]
+[    19.562 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    19.572 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    19.587 ms] [URETIM ] C3, A tamponuna 3000006 ekledi [9/22]
+[    19.589 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    19.590 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    19.591 ms] [TUKETIM] C3, B tamponundan 3000007 aldı [0/12]
+[    19.592 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    19.596 ms] [KILIT  ] İş parçacığı C1, A kilidini bekliyor
+[    19.876 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    19.879 ms] [TUKETIM] C1, A tamponundan 2000003 aldı [8/22]
+[    19.880 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    20.760 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    20.763 ms] [URETIM ] P1, A tamponuna 1000008 ekledi [9/22]
+[    20.764 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    21.679 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    21.683 ms] [KILIT  ] İş parçacığı P2, A kilidini bekliyor
+[    22.207 ms] [URETIM ] C3, A tamponuna 3000007 ekledi [10/22]
+[    22.233 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    22.241 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    22.255 ms] [KILIT  ] İş parçacığı C3, B kilidini bekliyor
+[    22.265 ms] [URETIM ] P3, B tamponuna 3000008 ekledi [1/12]
+[    22.268 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    22.270 ms] [URETIM ] P2, A tamponuna 2000006 ekledi [11/22]
+[    22.600 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    22.607 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    22.640 ms] [KILIT  ] İş parçacığı C1, A kilidini bekliyor
+[    22.644 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    22.645 ms] [TUKETIM] C1, A tamponundan 1000004 aldı [10/22]
+[    22.646 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    22.663 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    22.665 ms] [TUKETIM] C3, B tamponundan 3000008 aldı [0/12]
+[    23.130 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    23.140 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    23.168 ms] [URETIM ] P1, A tamponuna 1000009 ekledi [11/22]
+[    23.170 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    24.744 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    24.771 ms] [TUKETIM] C1, A tamponundan 1000005 aldı [10/22]
+[    24.773 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    25.261 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    25.285 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    25.302 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    25.304 ms] [URETIM ] P1, A tamponuna 1000010 ekledi [11/22]
+[    25.305 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    25.309 ms] [URETIM ] P3, B tamponuna 3000009 ekledi [1/12]
+[    25.321 ms] [KILIT  ] İş parçacığı C3, A kilidini bekliyor
+[    25.326 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    26.174 ms] [URETIM ] C3, A tamponuna 3000008 ekledi [12/22]
+[    26.177 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    26.178 ms] [KILIT  ] İş parçacığı C3, B kilidini bekliyor
+[    26.183 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    26.218 ms] [KILIT  ] İş parçacığı P2, A kilidini bekliyor
+[    26.222 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    26.223 ms] [URETIM ] P2, A tamponuna 2000007 ekledi [13/22]
+[    26.224 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    26.954 ms] [KILIT  ] İş parçacığı C2 uyandı, B kilidini geri aldı
+[    26.959 ms] [TUKETIM] C2, B tamponundan 3000009 aldı [0/12]
+[    26.960 ms] [KILIT  ] İş parçacığı C2, B kilidini bıraktı
+[    26.999 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    27.002 ms] [KILIT  ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    27.389 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    27.902 ms] [TUKETIM] C1, A tamponundan 3000004 aldı [12/22]
+[    27.904 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    27.913 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    27.917 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    27.919 ms] [URETIM ] P1, A tamponuna 1000011 ekledi [13/22]
+[    27.920 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    28.323 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    28.326 ms] [URETIM ] P3, B tamponuna 3000010 ekledi [1/12]
+[    29.183 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    29.198 ms] [KILIT  ] İş parçacığı C3 uyandı, B kilidini geri aldı
+[    29.202 ms] [TUKETIM] C3, B tamponundan 3000010 aldı [0/12]
+[    29.203 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    30.012 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    30.017 ms] [TUKETIM] C1, A tamponundan 2000004 aldı [12/22]
+[    30.020 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    30.526 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    30.562 ms] [KILIT  ] İş parçacığı P2, A kilidini bekliyor
+[    30.579 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    30.582 ms] [URETIM ] P1, A tamponuna 1000012 ekledi [13/22]
+[    30.583 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    30.587 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    30.589 ms] [URETIM ] P2, A tamponuna 2000008 ekledi [14/22]
+[    30.590 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    30.891 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[    30.896 ms] [KILIT  ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    31.271 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    31.274 ms] [URETIM ] P3, B tamponuna 3000011 ekledi [1/12]
+[    31.282 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    31.284 ms] [URETIM ] C3, A tamponuna 3000010 ekledi [15/22]
+[    31.285 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    31.636 ms] [KILIT  ] İş parçacığı C3, B kilidini bekliyor
+[    31.645 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    31.684 ms] [KILIT  ] İş parçacığı C2 uyandı, B kilidini geri aldı
+[    31.687 ms] [TUKETIM] C2, B tamponundan 3000011 aldı [0/12]
+[    31.688 ms] [KILIT  ] İş parçacığı C2, B kilidini bıraktı
+[    31.730 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    31.732 ms] [KILIT  ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    32.660 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    32.663 ms] [TUKETIM] C1, A tamponundan 1000006 aldı [14/22]
+[    32.664 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    32.666 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    32.668 ms] [URETIM ] P1, A tamponuna 1000013 ekledi [15/22]
+[    32.669 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    33.773 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    33.776 ms] [URETIM ] P3, B tamponuna 3000012 ekledi [1/12]
+[    34.095 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    34.099 ms] [URETIM ] P2, A tamponuna 2000009 ekledi [16/22]
+[    34.099 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    34.106 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    34.117 ms] [KILIT  ] İş parçacığı C3 uyandı, B kilidini geri aldı
+[    34.120 ms] [TUKETIM] C3, B tamponundan 3000012 aldı [0/12]
+[    34.121 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    34.747 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    34.749 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    34.759 ms] [TUKETIM] C1, A tamponundan 2000005 aldı [15/22]
+[    34.761 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    34.783 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    34.786 ms] [URETIM ] P1, A tamponuna 1000014 ekledi [16/22]
+[    34.787 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    34.792 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[    35.075 ms] [KILIT  ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    36.220 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    36.227 ms] [URETIM ] P3, B tamponuna 3000013 ekledi [1/12]
+[    36.261 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    36.282 ms] [KILIT  ] İş parçacığı C2 uyandı, B kilidini geri aldı
+[    36.285 ms] [TUKETIM] C2, B tamponundan 3000013 aldı [0/12]
+[    36.286 ms] [KILIT  ] İş parçacığı C2, B kilidini bıraktı
+[    36.762 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    36.767 ms] [URETIM ] C3, A tamponuna 3000012 ekledi [17/22]
+[    36.767 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    36.769 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    36.770 ms] [KILIT  ] İş parçacığı C3, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    36.864 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    36.867 ms] [TUKETIM] C1, A tamponundan 1000007 aldı [16/22]
+[    37.188 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    37.196 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    37.222 ms] [URETIM ] P2, A tamponuna 2000010 ekledi [17/22]
+[    37.224 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    37.230 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    37.234 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    37.236 ms] [URETIM ] P1, A tamponuna 1000015 ekledi [18/22]
+[    37.518 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    38.350 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    38.353 ms] [URETIM ] P3, B tamponuna 3000014 ekledi [1/12]
+[    38.377 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    38.390 ms] [KILIT  ] İş parçacığı C3 uyandı, B kilidini geri aldı
+[    38.393 ms] [TUKETIM] C3, B tamponundan 3000014 aldı [0/12]
+[    38.394 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    39.279 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    39.707 ms] [TUKETIM] C1, A tamponundan 3000006 aldı [17/22]
+[    39.709 ms] [KILIT  ] İş parçacığı C1, A kilidini bıraktı
+[    39.715 ms] [KILIT  ] İş parçacığı P1, A kilidini bekliyor
+[    39.721 ms] [KILIT  ] İş parçacığı P1, A kilidini aldı
+[    39.722 ms] [URETIM ] P1, A tamponuna 1000016 ekledi [18/22]
+[    39.724 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[    39.836 ms] [KILIT  ] İş parçacığı C2, B kilidini aldı
+[    40.138 ms] [KILIT  ] İş parçacığı C2, B tamponu boş olduğu için bekliyor (kilit bırakıldı)
+[    40.305 ms] [KILIT  ] İş parçacığı P2, A kilidini aldı
+[    40.307 ms] [URETIM ] P2, A tamponuna 2000011 ekledi [19/22]
+[    40.308 ms] [KILIT  ] İş parçacığı P2, A kilidini bıraktı
+[    40.452 ms] [KILIT  ] İş parçacığı P3, B kilidini aldı
+[    40.454 ms] [URETIM ] P3, B tamponuna 3000015 ekledi [1/12]
+[    40.474 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[    40.808 ms] [KILIT  ] İş parçacığı C3, A kilidini aldı
+[    40.812 ms] [URETIM ] C3, A tamponuna 3000014 ekledi [20/22]
+[    40.813 ms] [KILIT  ] İş parçacığı C3, A kilidini bıraktı
+[    40.814 ms] [KILIT  ] İş parçacığı C3, B kilidini aldı
+[    40.815 ms] [TUKETIM] C3, B tamponundan 3000015 aldı [0/12]
+[    40.816 ms] [KILIT  ] İş parçacığı C3, B kilidini bıraktı
+[    41.793 ms] [KILIT  ] İş parçacığı C1, A kilidini aldı
+[    41.795 ms] [TUKETIM] C1, A tamponundan 1000008 aldı [19/22]
+
+... aradaki satırlar kısaltıldı, tamamı logs/ornek.log dosyasında ...
+
+[ 20023.655 ms] [KILIT  ] İş parçacığı P3, B kilidini bıraktı
+[ 20040.804 ms] [KILIT  ] İş parçacığı P1 uyandı, A kilidini geri aldı
+[ 20041.165 ms] [KILIT  ] İş parçacığı P1, A kilidini bıraktı
+[ 20041.274 ms] [SISTEM ] bütün iş parçacıkları kapandı
+
+================ ÖZET ================
+çalışma süresi           : 20.02 sn
+üretilen / biten öğe     : 12297 / 12273
+verim (biten öğe)        : 613.05 öğe/sn
+tampon işlemi            : 1477.01 işlem/sn
+ort. üretici beklemesi   : 2.170 ms/öğe
+ort. tüketici beklemesi  : 1.133 ms/öğe
+toplam bloke süresi      : 43419.6 ms (13579 bekleme, iş parçacığı başına %36.1)
+1 sn üstü bloke olma     : 0 kez
+CPU kullanımı            : %9.83 (tek çekirdeğe göre)
+kilitlenme sayısı        : 0 (0.00 kez/dk), 0 geri alma
+
+--- iş parçacıkları ---
+ad    tür         üretim  tüketim  kilit bek.(ms)  tampon bek.(ms)  ort.bek.(ms)  en uzun(ms)  bloke%
+P1    üretici        2589        0          1600.0          11841.3         5.192        100.3    67.1
+P2    üretici        2239        0           797.4          11204.6         5.360        110.3    60.0
+P3    üretici        7469        0          1244.3              0.0         0.167         58.4     6.2
+C1    tüketici          0     7305          1187.6              0.0         0.163         59.2     5.9
+C2    tüketici          0     4968          1523.4           1018.3         0.512         99.4    12.7
+C3    aktarıcı       2499     2500          1349.4          11653.3         5.201        113.6    64.9
+
+--- tamponlar ---
+A[22]: giren 7327, çıkan 7305, kalan 22, ortalama doluluk 21.86, öğe başına kalış 59.77 ms, kilit çekişmesi 3846, aynı anda en çok 3 bekleyen
+B[12]: giren 7469, çıkan 7468, kalan 1, ortalama doluluk 0.80, öğe başına kalış 2.15 ms, kilit çekişmesi 1938, aynı anda en çok 2 bekleyen
+
+--- doğruluk kontrolü ---
+A tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+B tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+genel denge: üretilen 12297 = biten 12273 + tamponda 23 + elde 1 -> TAMAM
+
+ayrıntılı log: logs/ornek.log

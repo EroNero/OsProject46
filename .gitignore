@@ -1,0 +1,19 @@
+# derleme ciktilari
+bin/
+*.o
+*.exe
+*.out
+
+# calisirken olusan buyuk log dosyalari
+# teslim edilecek terminal ciktilari ciktilar klasorunde o repoda kaliyor
+logs/
+
+# editor ve isletim sistemi
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# teslim paketi
+*.zip

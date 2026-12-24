@@ -1,0 +1,43 @@
+[     6.962 ms] [SISTEM ] tampon A boyut 2
+[     7.125 ms] [SISTEM ] tampon B boyut 2
+[     7.127 ms] [SISTEM ] P1>A 10 ms
+[     7.128 ms] [SISTEM ] A>C1>B 10 ms
+[     7.128 ms] [SISTEM ] B>C2>A 10 ms
+[     7.129 ms] [SISTEM ] süre 5 sn, iç içe kilit kapalı
+[     7.130 ms] [SISTEM ] yapısal analiz: A tamponu bir bağımlılık döngüsünün içinde
+[     7.130 ms] [SISTEM ] yapısal analiz: B tamponu bir bağımlılık döngüsünün içinde
+[   107.300 ms] [DEADLOCK] KİLİTLENME #1 döngüsel bekleme: C1 -(B tamponunda yer)-> C2 -(A tamponunda yer)-> C1
+[   107.750 ms] [DEADLOCK]   bloke iş parçacıkları: P1(A tamponunda yer, 27 ms) C1(B tamponunda yer, 27 ms) C2(A tamponunda yer, 37 ms)
+[   107.752 ms] [DEADLOCK]   kaynak çekişmesi: A kilidi: 0 bekleyen, B kilidi: 0 bekleyen
+[   107.753 ms] [DEADLOCK]   çözüm yok: kimse kilit tutmuyor, tampon boyutları veya bağlantılar hatalı
+[  5025.925 ms] [SISTEM ] bütün iş parçacıkları kapandı
+
+================ ÖZET ================
+çalışma süresi           : 5.00 sn
+üretilen / biten öğe     : 6 / 0
+verim (biten öğe)        : 0.00 öğe/sn
+tampon işlemi            : 5.20 işlem/sn
+ort. üretici beklemesi   : 824.395 ms/öğe
+ort. tüketici beklemesi  : 901.107 ms/öğe
+toplam bloke süresi      : 14858.6 ms (10 bekleme, iş parçacığı başına %99.0)
+1 sn üstü bloke olma     : 3 kez
+CPU kullanımı            : %0.30 (tek çekirdeğe göre)
+kilitlenme sayısı        : 1 (11.99 kez/dk), 0 geri alma
+tespit gecikmesi         : ort. 26.8 ms, en uzun 26.8 ms
+
+--- iş parçacıkları ---
+ad    tür         üretim  tüketim  kilit bek.(ms)  tampon bek.(ms)  ort.bek.(ms)  en uzun(ms)  bloke%
+P1    üretici           6        0             0.0           4946.4       824.395       4935.3    98.9
+C1    aktarıcı          6        7             1.0           4935.1       705.153       4935.1    98.7
+C2    aktarıcı          3        4             0.9           4975.2      1244.028       4955.2    99.5
+
+--- tamponlar ---
+A[2]: giren 9, çıkan 7, kalan 2, ortalama doluluk 2.00, öğe başına kalış 8.99 ms, kilit çekişmesi 3, aynı anda en çok 1 bekleyen
+B[2]: giren 6, çıkan 4, kalan 2, ortalama doluluk 1.99, öğe başına kalış 2.80 ms, kilit çekişmesi 0, aynı anda en çok 0 bekleyen
+
+--- doğruluk kontrolü ---
+A tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+B tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+genel denge: üretilen 6 = biten 0 + tamponda 4 + elde 2 -> TAMAM
+
+ayrıntılı log: logs/kapasite_kilitlenmesi.log

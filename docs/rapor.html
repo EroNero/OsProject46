@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İşletim Sistemleri Dönem Projesi Raporu</title>
+<style>
+@page { size: A4; margin: 18mm 20mm; }
+body { font: 11pt/1.5 Calibri, "Segoe UI", sans-serif; color: #1a1a1a; margin: 0; }
+h1 { font-size: 16pt; color: #1f4e79; margin: 22pt 0 6pt; break-after: avoid; }
+h2 { font-size: 12.5pt; color: #1f4e79; margin: 14pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 8pt; text-align: justify; }
+ul, ol { margin: 0 0 8pt; padding-left: 20pt; }
+li { margin-bottom: 3pt; }
+table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 4pt 0 10pt; break-inside: avoid; }
+th, td { border: 1px solid #b5bfca; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #e6edf5; }
+td.s, th.s { text-align: right; white-space: nowrap; }
+figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+figcaption, .tablo { font-size: 9.5pt; color: #444; }
+.tablo { margin: 8pt 0 2pt; text-align: left; break-after: avoid; }
+.kapak { height: 245mm; text-align: center; break-after: page; display: flex; flex-direction: column; justify-content: space-between; }
+.kapak .ust { padding-top: 25mm; font-size: 14pt; }
+.kapak .ad { font-size: 25pt; font-weight: bold; color: #1f4e79; line-height: 1.25; }
+.kapak table { width: 75%; margin: 0 auto; font-size: 11.5pt; }
+svg text { font: 13px Calibri, "Segoe UI", sans-serif; fill: #1a1a1a; }
+</style>
+</head>
+<body>
+
+<div class="kapak">
+  <div class="ust">Sakarya Üniversitesi<br>Bilgisayar Mühendisliği Bölümü<br><br>2026 – 2027 Güz<br>İşletim Sistemleri Dersi Projesi</div>
+  <div><div class="ad">Üretici – Tüketici Sistemi ve<br>Kilitlenme Tespiti</div><br>Teknik Rapor</div>
+  <div>
+    <table>
+      <tr><th>Öğrenci no</th><th>Ad soyad</th></tr>
+      <tr><td>B241210003</td><td>Eren Kısacık</td></tr>
+      <tr><td>B241210083</td><td>Eyyüp Furkan Aytar</td></tr>
+      <tr><td>B241210057</td><td>Kerem Özen</td></tr>
+    </table>
+  </div>
+  <div>Aralık 2026</div>
+</div>
+
+<h1>1. Giriş</h1>
+<p>Bu projede, sınırlı tamponlar üzerinden veri paylaşan üretici ve tüketici iş parçacıklarından oluşan bir sistem C diliyle ve POSIX iş parçacıklarıyla geliştirildi. Hangi iş parçacığının hangi tampona bağlı olduğu, tampon boyutları ve süreler bir ayar dosyasından okunur. Arka planda çalışan ayrı bir iş parçacığı sistemi sürekli izler, kilitlenme oluştuğunda bunu ekrana basar ve mümkünse çözer.</p>
+<p>Çalışmanın üç hedefi vardı:</p>
+<ul>
+  <li>Tamponlara erişimin her durumda karşılıklı dışlamayla yapılması ve hiçbir verinin kaybolmaması,</li>
+  <li>kilitlenmenin tahminle veya zaman aşımıyla değil, kimin kimi beklediğine bakılarak tespit edilmesi,</li>
+  <li>sistemin beş farklı yük altında ölçülmesi ve sonuçların açıklanması.</li>
+</ul>
+
+<h1>2. Tasarım yaklaşımı</h1>
+<h2>2.1 Genel yapı</h2>
+<p>Program tek bir süreçtir. Ana iş parçacığı ayarları okur, tamponları ve iş parçacıklarını oluşturur, çalışma süresi dolana kadar bekler ve herkesi düzgün biçimde kapatıp özeti basar. Üç tür çalışan iş parçacığı vardır: tampona yazan <b>üretici</b>, tampondan okuyan <b>tüketici</b> ve bir tampondan okuyup diğerine yazan <b>aktarıcı</b>. Aktarıcı, ödevdeki B&gt;C3&gt;A satırının karşılığıdır.</p>
+<figure>
+<svg width="600" height="215" viewBox="0 0 600 215">
+  <defs><marker id="o" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f4e79"/></marker></defs>
+  <g fill="#e6edf5" stroke="#1f4e79">
+    <rect x="20" y="15" width="90" height="30" rx="4"/><rect x="20" y="60" width="90" height="30" rx="4"/><rect x="20" y="115" width="90" height="30" rx="4"/>
+    <rect x="490" y="35" width="90" height="30" rx="4"/><rect x="490" y="115" width="90" height="30" rx="4"/><rect x="330" y="78" width="100" height="26" rx="4"/>
+  </g>
+  <g fill="#fff4df" stroke="#a86b00"><rect x="215" y="30" width="80" height="40"/><rect x="215" y="110" width="80" height="40"/></g>
+  <rect x="20" y="175" width="560" height="30" rx="4" fill="#f3f3f3" stroke="#777"/>
+  <g stroke="#1f4e79" stroke-width="1.5" fill="none" marker-end="url(#o)">
+    <path d="M110,30 L213,44"/><path d="M110,75 L213,56"/><path d="M110,130 L213,130"/>
+    <path d="M295,50 L488,50"/><path d="M295,138 L488,132"/><path d="M295,120 L338,106"/><path d="M345,78 L297,62"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="65" y="35">P1 üretici</text><text x="65" y="80">P2 üretici</text><text x="65" y="135">P3 üretici</text>
+    <text x="255" y="55">A tamponu</text><text x="255" y="135">B tamponu</text>
+    <text x="535" y="55">C1 tüketici</text><text x="535" y="135">C2 tüketici</text><text x="380" y="96">C3 aktarıcı</text>
+    <text x="300" y="195">Kilitlenme dedektörü: bütün iş parçacıklarının durumunu izler</text>
+  </g>
+</svg>
+<figcaption>Şekil 1. Ödevdeki örnek ayar dosyasının oluşturduğu yapı</figcaption>
+</figure>
+
+<h2>2.2 Modüller</h2>
+<table>
+  <tr><th>Modül</th><th>Sorumluluğu</th></tr>
+  <tr><td>Ayar ayrıştırıcısı</td><td>Dosyayı okur, bağlantıları kurar, hatalı satırı satır numarasıyla bildirir</td></tr>
+  <tr><td>Tampon</td><td>Dairesel kuyruk: ekleme, çıkarma, dolu ve boş kontrolü</td></tr>
+  <tr><td>Senkronizasyon</td><td>Kilit alma ve bırakma, koşullu bekleme, bekleme sürelerinin ölçümü</td></tr>
+  <tr><td>Üretici ve tüketici</td><td>İş parçacıklarının ana döngüleri</td></tr>
+  <tr><td>Dedektör</td><td>Kilitlenmeyi bulur, raporlar ve çözer</td></tr>
+  <tr><td>Log ve istatistik</td><td>Olay kaydı, çalışma sonu özeti ve doğruluk kontrolü</td></tr>
+</table>
+
+<h2>2.3 Ayar dosyası</h2>
+<p>Ayrıştırıcı ödevdeki biçimi aynen kabul eder. Dosya üç geçişte okunur: önce tamponlar, sonra bağlantılar, en son süreler. Böylece satırların sırası önemsizdir. Tanımsız tampon, eksik süre, geçersiz sayı, üçten az iş parçacığı ve üreticisi ya da tüketicisi olmayan tampon gibi durumlarda program açıklayıcı bir mesajla durur.</p>
+<p>Biçime isteğe bağlı tek bir ayar eklendi: <b>d:1</b>. Bu ayar açıkken aktarıcılar iki tamponun kilidini iç içe alır. Deney 3'te kilitlenmeyi bilerek oluşturmak için kullanılır, yazılmadığında kapalıdır.</p>
+
+<h2>2.4 Zamanlama</h2>
+<p>Ayar dosyasındaki süreler milisaniye cinsindendir. sleep() yalnızca tam saniyeyle çalıştığı için aynı işi yapan nanosleep() kullanıldı. Uzun uykular parçalara bölünür, böylece süre dolduğunda program uyuyan iş parçacıklarını uzun süre beklemeden kapanabilir.</p>
+
+<h1>3. Senkronizasyon tasarımı</h1>
+<h2>3.1 Kullanılan araçlar</h2>
+<p>Her tamponun bir mutex'i ve iki koşul değişkeni vardır. Mutex kritik bölgeyi, yani kuyruğun içeriğini ve sayaçlarını korur. Koşul değişkenlerinden biri "yer açıldı", diğeri "veri geldi" haberini taşır. Bu ayrım sayesinde ekleme yapan yalnızca tüketici tarafını, çıkarma yapan yalnızca üretici tarafını uyandırır.</p>
+<ul>
+  <li><b>Tampon doluysa</b> üretici kilidi bırakıp uyur, bir öğe çıkarılınca uyandırılır.</li>
+  <li><b>Tampon boşsa</b> tüketici aynı şekilde uyur, bir öğe eklenince uyandırılır.</li>
+  <li>Uyanan iş parçacığı koşulu <b>yeniden kontrol eder</b>. Çünkü kilidi geri alana kadar başka biri yeri ya da veriyi kapmış olabilir.</li>
+</ul>
+<p>Beklemeler 20 ms'lik dilimlere bölünmüştür. İş parçacığı her dilimin sonunda programın kapanıp kapanmadığına ve dedektörün kendisinden vazgeçmesini isteyip istemediğine bakar. Bu, meşgul bekleme değildir: iş parçacığı dilim boyunca uyur ve işlemci harcamaz.</p>
+
+<h2>3.2 Durum tablosu</h2>
+<p>Dedektörün doğru karar verebilmesi için her iş parçacığının ne yaptığı (çalışıyor, kilit bekliyor, yer bekliyor, veri bekliyor) ve her kilidin kimde olduğu ortak bir tabloda tutulur. Tablo kendi mutex'iyle korunur. Bir iş parçacığı, sahiplik bilgisini kilidi gerçekten aldıktan sonra yazar ve bırakmadan önce siler. Bu sıra bilinçli seçildi: tabloda sahip görünen iş parçacığı gerçekten sahiptir, bu yüzden geçici bir an yanlışlıkla kilitlenme sanılmaz.</p>
+<p>Tablonun kilidi her zaman en son alınır ve tutulurken başka kilit istenmez. Dolayısıyla izleme sisteminin kendisi yeni bir kilitlenmeye yol açamaz.</p>
+
+<h2>3.3 Güvenli aktarım</h2>
+<p>Normal çalışmada aktarıcı önce girdi tamponundan veriyi alır ve kilidi bırakır, ardından çıktı tamponunun kilidini ister. Hiçbir zaman iki tampon kilidini birden tutmaz. Kilitlenmenin dört koşulundan biri olan <b>tut ve bekle</b> böylece kilitler için ortadan kalkar.</p>
+
+<h2>3.4 Doğruluğun gösterilmesi</h2>
+<p>Senkronizasyonun doğru çalıştığı dört ayrı yöntemle sınandı:</p>
+<ol>
+  <li><b>Kritik bölge sayacı:</b> Her tampon içeride kaç iş parçacığı olduğunu sayar. Değer 1'den farklı olursa ihlal kaydedilir.</li>
+  <li><b>Denge kontrolü:</b> Çalışma sonunda her tampon için giren öğeler ile çıkan ve kalan öğelerin hem sayısı hem değer toplamı karşılaştırılır. Üretilen her öğe ya tüketilmiş, ya tamponda, ya da kapanış anında bir aktarıcının elinde olmalıdır.</li>
+  <li><b>Log üzerinden doğrulama:</b> Kaydedilen kilit olayları ayrı bir betikle baştan oynatıldı. Bir kilit bırakılmadan başkası tarafından alınmış mı ve bütün tampon işlemleri kilit sahibi tarafından mı yapılmış diye bakıldı.</li>
+  <li><b>ThreadSanitizer:</b> Program yarış durumu arayan bu araçla derlenip beş deneyin ayarlarıyla kısa süreli çalıştırıldı.</li>
+</ol>
+<p>İlk üç yöntemde hata bulunmadı. ThreadSanitizer hiçbir veri yarışı bildirmedi. Yalnızca Deney 3 ayarında kilitlerin zıt sırada alındığını söyledi, bu da o deneyde bilerek kurulan durumdur.</p>
+
+<h1>4. Kilitlenme tespit yöntemi</h1>
+<h2>4.1 Bekleme grafiği</h2>
+<p>Dedektör 100 ms'de bir durum tablosunun kilidini alır ve o anki <b>bekleme grafiğini</b> (wait-for graph) çıkarır. Üç tür ok vardır:</p>
+<table>
+  <tr><th>İş parçacığının durumu</th><th>Kimi bekliyor</th></tr>
+  <tr><td>Kilit bekliyor</td><td>Kilidin şu anki sahibini</td></tr>
+  <tr><td>Tamponda yer bekliyor</td><td>O tampondan okuyabilen iş parçacıklarından herhangi birini</td></tr>
+  <tr><td>Tamponda veri bekliyor</td><td>O tampona yazabilen iş parçacıklarından herhangi birini</td></tr>
+</table>
+<p>Yalnızca kilitlere bakmak yetmez. Bir iş parçacığı A'nın kilidini tutarken dolu B tamponunda yer bekliyorsa ve B'yi boşaltabilecek herkes A'nın kilidini istiyorsa sistem yine kilitlenmiştir. İkinci ve üçüncü ok türleri bu durumu yakalamak içindir.</p>
+<figure>
+<svg width="420" height="165" viewBox="0 0 420 165">
+  <defs><marker id="k" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a61b1b"/></marker></defs>
+  <g fill="#e6edf5" stroke="#1f4e79"><circle cx="80" cy="82" r="32"/><circle cx="340" cy="82" r="32"/></g>
+  <g fill="none" stroke="#a61b1b" stroke-width="2" marker-end="url(#k)"><path d="M104,58 Q210,10 314,57"/><path d="M316,106 Q210,154 106,107"/></g>
+  <g text-anchor="middle"><text x="80" y="87">C1</text><text x="340" y="87">C3</text><text x="210" y="25">B kilidini bekliyor</text><text x="210" y="152">A kilidini bekliyor</text><text x="80" y="135">A'yı tutuyor</text><text x="340" y="135">B'yi tutuyor</text></g>
+</svg>
+<figcaption>Şekil 2. Deney 3'te gözlenen en basit döngüsel bekleme</figcaption>
+</figure>
+
+<h2>4.2 Graf indirgeme</h2>
+<p>Yer veya veri bekleyen biri birden fazla kişiyi beklediği için grafikte döngü görmek tek başına kilitlenme anlamına gelmez, çünkü beklenenlerden birinin ilerlemesi yeterlidir. Bu yüzden önce indirgeme yapılır:</p>
+<ol>
+  <li>Başta herkes kilitli varsayılır.</li>
+  <li>Kimseyi beklemeyen iş parçacıkları listeden çıkarılır.</li>
+  <li>Beklediği kişilerden en az biri listeden çıkmış olanlar da çıkarılır.</li>
+  <li>Kimse çıkarılamayana kadar 3. adım tekrarlanır.</li>
+</ol>
+<p>Geriye kalanlar gerçekten kilitlenmiştir ve dışarıdan müdahale olmadan ilerleyemezler. Kalan kümede okları takip etmek mutlaka bir döngüye çıkar. Dedektör bu döngüyü, <b>bloke olmuş iş parçacıklarını</b> bekleme süreleri ve tuttukları kilitlerle birlikte, ayrıca her kilitte kaç kişinin beklediğini, yani <b>kaynak çekişmesini</b> ekrana basar.</p>
+
+<h2>4.3 Kilitlenmenin çözülmesi</h2>
+<p>Kilitli kümede kilit tutan iş parçacıklarından biri <b>kurban</b> seçilir. Kurban tuttuğu kilitleri bırakır ve işlemine baştan başlar. Aktarıcı iki kilidi de almadan veriyi yerinden oynatmadığı için geri alma sırasında veri kaybolmaz. Hep aynı iş parçacığı zarar görmesin diye en az kurban olmuş aday seçilir.</p>
+<p>Geliştirme sırasında bu adımda iki sorun yaşandı:</p>
+<ul>
+  <li><b>Uyanamayan kurban:</b> Tamponda yer bekleyen bir iş parçacığı uyanabilmek için tamponun kilidini geri almak zorundadır. Bu kilit kilitlenmiş başka bir iş parçacığındaysa kurban isteği hiç göremez. İlk sürüm bu yüzden birkaç kilitlenmeden sonra tamamen durdu.</li>
+  <li><b>İlerlemeyen sistem:</b> Yalnızca isteği görebilecek iş parçacıkları kurban seçilince kilitlenmeler çözüldü, fakat uyanamayan iş parçacığı A'nın kilidini hiç bırakmadı ve verim sıfıra yaklaştı (livelock).</li>
+</ul>
+<p>Son çözümde kurban yine adil biçimde seçilir. Kurban uyanamayacak durumdaysa onu engelleyen kilidin sahibi de kurban yapılır ve isteği görebilecek birine ulaşana kadar bu zincir izlenir.</p>
+<p>Kümede kimse kilit tutmuyorsa sorun tampon boyutlarında veya bağlantılardadır. Örneğin hiçbir tüketicinin veriyi sistemden çıkarmadığı bir A&gt;C1&gt;B, B&gt;C2&gt;A yapısında tamponlar dolar ve herkes durur. Bu durum da tespit edilip bildirilir, ancak veri atmadan çözülemeyeceği için müdahale edilmez.</p>
+
+<h2>4.4 Çalışma öncesi analiz ve uzun beklemeler</h2>
+<p>Program başlarken tamponlar arasındaki bağlantılarda döngü olup olmadığı da kontrol edilir. Bu bir kilitlenme tespiti değil, risk uyarısıdır. Ayrıca bir saniyeden uzun süre bekleyen iş parçacıkları kilitlenme olmasa bile loga yazılır.</p>
+
+<h1>5. Deneyler</h1>
+<h2>5.1 Ortam ve yöntem</h2>
+<p>Deneyler Windows 11 üzerinde WSL2 ile çalışan Ubuntu 24.04'te, 6 işlemci çekirdeğiyle ve gcc 13.3 ile yapıldı. Her deney 60 saniye sürdü. Beş deney aynı anda çalıştırıldı. İş parçacıkları zamanın büyük bölümünü uyuyarak geçirdiği için toplam işlemci kullanımı bir çekirdeğin yaklaşık %14'ünde kaldı. Bunun sonucu etkileyip etkilemediğini görmek için Deney 2 ayrıca tek başına 30 saniye çalıştırıldı: verim 891,0 öğe/sn çıktı, birlikte çalıştırıldığında ise 946,2 öğe/sn idi. Birlikte çalıştırmak verimi düşürmedi. Aradaki yaklaşık %6 fark ölçümlerin doğal dalgalanmasını gösterir.</p>
+
+<h2>5.2 Deney ayarları</h2>
+<table>
+  <tr><th>Deney</th><th>Üretici</th><th>Tüketici</th><th>Tampon</th><th>Bağlantılar</th></tr>
+  <tr><td>1. Düşük yük</td><td>2 × 10 ms</td><td>2 × 10 ms</td><td>A[6]</td><td>Hepsi A üzerinde</td></tr>
+  <tr><td>2. Yüksek yük</td><td>10 × 10 ms</td><td>10 × 10 ms</td><td>A[20]</td><td>Hepsi A üzerinde</td></tr>
+  <tr><td>3. Kilitlenme</td><td>4 × 10 ms</td><td>5 × 10 ms</td><td>A[5], B[5]</td><td>P1, P2 → A; P3, P4 → B; C1, C2: A → B; C3, C4: B → A; C5: A'yı tüketir</td></tr>
+  <tr><td>4. Darboğaz</td><td>4 × 50 ms</td><td>10 × 10 ms</td><td>A[5]</td><td>Hepsi A üzerinde</td></tr>
+  <tr><td>5. Döngüsel bağımlılık</td><td>2 × 100 ms</td><td>10 × 10 ms</td><td>A[5], B[5]</td><td>P1, P2 → A; C1, C2: A → B; C3–C8: B → A; C9, C10: A'yı tüketir</td></tr>
+</table>
+<p>Deney 3'te iç içe kilit ayarı açıktır. C1 ve C2 önce A'yı sonra B'yi, C3 ve C4 ise önce B'yi sonra A'yı kilitler. İki kilit arasına 1 ms bekleme konarak zıt yönden gelenlerin çakışması kolaylaştırılmıştır.</p>
+
+<h2>5.3 Ölçülen değerler</h2>
+<ul>
+  <li><b>Verim:</b> Sistemden tamamen çıkan, yani bir tüketicinin aldığı ve başka tampona yazmadığı öğe sayısının saniyeye oranı.</li>
+  <li><b>Ortalama bekleme:</b> Bir öğe başına kilit, yer veya veri beklerken geçen süre. Ayarlardaki üretim ve tüketim uykuları buna dahil değildir.</li>
+  <li><b>Bloke olma oranı:</b> Bir iş parçacığının çalışma süresinin ortalama yüzde kaçını beklemede geçirdiği.</li>
+  <li><b>CPU kullanımı:</b> Sürecin harcadığı işlemci süresinin tek çekirdeğe oranı.</li>
+  <li><b>Kilitlenme sıklığı ve tespit gecikmesi:</b> Dakikadaki kilitlenme sayısı ve kilitlenmenin oluşması ile bulunması arasında geçen süre.</li>
+</ul>
+
+<h2>5.4 Sonuçlar</h2>
+<p class="tablo">Tablo 1. Beş deneyin ölçüm sonuçları (her biri 60 sn)</p>
+<table>
+  <tr><th>Metrik</th><th class="s">Deney 1</th><th class="s">Deney 2</th><th class="s">Deney 3</th><th class="s">Deney 4</th><th class="s">Deney 5</th></tr>
+  <tr><td>Üretilen öğe</td><td class="s">11.620</td><td class="s">56.819</td><td class="s">209</td><td class="s">4.755</td><td class="s">1.194</td></tr>
+  <tr><td>Biten öğe</td><td class="s">11.616</td><td class="s">56.809</td><td class="s">199</td><td class="s">4.755</td><td class="s">1.194</td></tr>
+  <tr><td>Verim (öğe/sn)</td><td class="s">193,5</td><td class="s">946,2</td><td class="s">3,3</td><td class="s">79,2</td><td class="s">19,9</td></tr>
+  <tr><td>Ort. üretici beklemesi (ms)</td><td class="s">0,11</td><td class="s">0,38</td><td class="s">1.138,9</td><td class="s">0,22</td><td class="s">0,29</td></tr>
+  <tr><td>Ort. tüketici beklemesi (ms)</td><td class="s">0,11</td><td class="s">0,38</td><td class="s">1.402,3</td><td class="s">116,0</td><td class="s">74,3</td></tr>
+  <tr><td>Toplam bloke süresi (sn)</td><td class="s">2,6</td><td class="s">43,3</td><td class="s">526,9</td><td class="s">552,6</td><td class="s">526,1</td></tr>
+  <tr><td>Bloke olma oranı</td><td class="s">%1,1</td><td class="s">%3,6</td><td class="s">%97,5</td><td class="s">%65,7</td><td class="s">%73,0</td></tr>
+  <tr><td>CPU kullanımı</td><td class="s">%1,4</td><td class="s">%8,3</td><td class="s">%0,8</td><td class="s">%1,7</td><td class="s">%2,0</td></tr>
+  <tr><td>Kilitlenme (adet/dk)</td><td class="s">0</td><td class="s">0</td><td class="s">594</td><td class="s">0</td><td class="s">0</td></tr>
+</table>
+<p>Bütün deneylerde denge kontrolü tuttu ve karşılıklı dışlama ihlali sıfır çıktı.</p>
+
+<h2>5.5 Ekran görüntüleri</h2>
+<p>Aşağıdaki görüntüler tablodaki ölçümlerden ayrı çalıştırmalarda alındı. Bütün deneylerin terminal çıktıları teslim edilen ciktilar klasöründedir.</p>
+<figure><img src="../ciktilar/ekran/make_run.png" style="width:88%"><figcaption>Şekil 3. Örnek ayar dosyasıyla çalışma: üretim, tüketim ve kilit olayları</figcaption></figure>
+<figure><img src="../ciktilar/ekran/deney3_canli.png" style="width:88%"><figcaption>Şekil 4. Deney 3 çalışırken tespit edilen kilitlenmeler</figcaption></figure>
+
+<h1>6. Performans değerlendirmesi</h1>
+<h2>6.1 Düşük ve yüksek yük</h2>
+<p>Uyku süreleri dışında hiçbir maliyet olmasaydı Deney 1'in üst sınırı saniyede 200, Deney 2'ninki 1.000 öğe olurdu. Ölçülen değerler bu sınırların %97'si ve %95'idir. Kalan fark, uykuların istenenden biraz uzun sürmesinden ve kilit beklemelerinden gelir.</p>
+<p>İş parçacığı sayısı beş katına çıktığında verim 4,9 kat arttı, yani sistem bu aralıkta iyi ölçeklendi. Bunun bedeli kilit çekişmesindedir: kilidin dolu bulunduğu istek sayısı 1.688'den 41.375'e çıktı ve işlem başına bekleme yaklaşık üç katına yükseldi. Bekleme yine de 0,4 ms'nin altındadır, çünkü kritik bölge kısadır ve uykular kilit dışında yapılır. A[20] tamponunun ortalama doluluğu 4 öğedir ve üreticiler hiç yer beklememiştir. Tampon bu yük için yeterlidir.</p>
+
+<h2>6.2 Darboğaz</h2>
+<p>Deney 4'te dört üretici saniyede en fazla 80 öğe üretebilir, on tüketici ise 1.000 öğe işleyebilir. Ölçülen verim 79,2'dir: sistemin hızını yalnızca üreticiler belirler. Tüketiciler zamanlarının %90'ından fazlasını boş tamponun önünde geçirdi. Bu yapıda tüketici eklemek ya da tamponu büyütmek verimi artırmaz, üretici tarafını hızlandırmak gerekir.</p>
+<p>Tüketicilerin aldığı öğe sayısı 391 ile 566 arasında değişti ve bazıları 6,6 saniyeye kadar bekledi. Bekleyenler geliş sırasına göre uyandırılmadığı için iş eşit dağılmamaktadır. Bunun muhtemel nedeni, 20 ms'lik dilimi dolan iş parçacığının bekleme sırasına yeniden girmesidir. Verimi etkilemez, ancak adalet istenen bir sistemde sıralı bir kuyruk gerekir.</p>
+
+<h2>6.3 Kilitlenme</h2>
+<p>Deney 3'te 60 saniyede 594 kilitlenme tespit edildi ve bunlar 792 geri alma ile çözüldü. Geri alma sayısı daha fazladır, çünkü bazen kurbanın uyanabilmesi için onu engelleyen iş parçacığının da kilidini bırakması gerekir. Tespit gecikmesi ortalama 88,9 ms, en fazla 119,1 ms oldu. Bu, 100 ms'lik tarama aralığıyla uyumludur.</p>
+<p>Saniyede yaklaşık 10 kilitlenme de aynı aralığın sonucudur: kilitlenme çözülür çözülmez yenisi oluşur ve sistem bir sonraki taramaya kadar durur. Daha sık tarama gecikmeyi azaltır ama asıl sorunu gidermez.</p>
+<p class="tablo">Tablo 2. Aynı bağlantı yapısında iki kilitleme yöntemi (60 sn)</p>
+<table>
+  <tr><th>Metrik</th><th class="s">İç içe kilit (Deney 3)</th><th class="s">Tek kilit</th></tr>
+  <tr><td>Verim (öğe/sn)</td><td class="s">3,3</td><td class="s">93,7</td></tr>
+  <tr><td>Kilitlenme (adet)</td><td class="s">594</td><td class="s">0</td></tr>
+  <tr><td>Bloke olma oranı</td><td class="s">%97,5</td><td class="s">%67,3</td></tr>
+</table>
+<p>Tablo 2 bu deneyin en önemli sonucudur. Dedektör sistemi ayakta tutar, ancak verim tek kilit kullanan sürümün yaklaşık 28'de birinde kalır. Kilitlenmeyi tasarımla önlemek, oluştuktan sonra çözmekten çok daha verimlidir.</p>
+<p>Tek kilitli sürümde de bloke olma oranı yüksektir. Bunun nedeni kilitlenme değil, dört üreticiye karşılık veriyi sistemden çıkaran tek bir tüketici (C5) bulunmasıdır. Saniyede en fazla 100 öğe çıkabildiği için tamponlar dolu kalır.</p>
+
+<h2>6.4 Döngüsel bağımlılık</h2>
+<p>Deney 5'te tamponlar arasında A → B → A döngüsü vardır ve çalışma öncesi analiz bunu risk olarak bildirdi. Buna rağmen 60 saniye boyunca kilitlenme oluşmadı. Bunun iki nedeni vardır: aktarıcılar aynı anda tek kilit tutar, C9 ve C10 da veriyi sistemden çıkardığı için tamponlar hiç dolmaz. Ortalama doluluk 0,02 öğedir. Yani bağlantı yapısındaki döngü kilitlenme riski doğurur ama tek başına yeterli değildir.</p>
+<p>Üretilen 1.194 öğe için A tamponuna 4.134 ekleme yapıldı. Bir öğe sistemden çıkmadan önce A'dan ortalama 3,5 kez geçti, çünkü A'dan alınan öğelerin %71'ini C1 ve C2 alıp B'ye geri gönderdi. Dolayısıyla döngü verimi düşürmese de öğe başına yapılan iş artar.</p>
+
+<h2>6.5 Kısıtlar</h2>
+<ul>
+  <li>Her deney bir kez 60 saniye çalıştırıldı. Sanal makinede yapılan ölçümler çalıştırmadan çalıştırmaya değişebilir.</li>
+  <li>Loglama ölçüme dahildir. Bekleme sürelerinin bir kısmı kritik bölge içinde log yazılmasından gelir.</li>
+  <li>Kilitlenmenin çözülmesi yalnızca aktarıcıların işlemi veri kaybetmeden geri alabilmesine dayanır. Tampon kapasitesinden doğan kilitlenmeler yalnızca bildirilir.</li>
+</ul>
+
+<h1>7. Sonuç</h1>
+<p>Ayar dosyasıyla yönetilen, çok iş parçacıklı bir üretici – tüketici sistemi ve ona eşlik eden bir kilitlenme dedektörü geliştirildi. Beş deneyde ve ek doğrulama testlerinde veri kaybı, veri yarışı veya karşılıklı dışlama ihlali görülmedi.</p>
+<p>Deneylerden üç sonuç çıktı. Birincisi, kritik bölgeler kısa tutulduğunda sistem 20 iş parçacığıyla kuramsal sınırın %95'ine ulaştı. İkincisi, verimi en yavaş halka belirler ve hızlı tarafa kaynak eklemek işe yaramaz. Üçüncüsü, kilitlenmeyi bulup çözmek sistemi durmaktan kurtarır ama tut ve bekle koşulunu baştan ortadan kaldırmanın yerini tutmaz.</p>
+<p>Proje sırasında en öğretici kısım, kilitlenmeyi bulmanın çözmekten daha kolay olduğunu görmekti. Kurban seçimindeki iki hata ancak denemelerin çıktıları incelenince fark edildi. Sistem ileride, bekleyenlerin sırayla uyandırılması ve tarama aralığının ayar dosyasından verilebilmesiyle geliştirilebilir.</p>
+</body>
+</html>

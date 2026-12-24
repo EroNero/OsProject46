@@ -1,0 +1,655 @@
+[    11.102 ms] [SISTEM ] tampon A boyut 5
+[    16.826 ms] [SISTEM ] tampon B boyut 5
+[    16.832 ms] [SISTEM ] P1>A 10 ms
+[    16.834 ms] [SISTEM ] P2>A 10 ms
+[    16.835 ms] [SISTEM ] P3>B 10 ms
+[    16.835 ms] [SISTEM ] P4>B 10 ms
+[    16.836 ms] [SISTEM ] A>C1>B 10 ms
+[    16.837 ms] [SISTEM ] A>C2>B 10 ms
+[    16.838 ms] [SISTEM ] B>C3>A 10 ms
+[    16.839 ms] [SISTEM ] B>C4>A 10 ms
+[    16.840 ms] [SISTEM ] A>C5 10 ms
+[    16.841 ms] [SISTEM ] süre 60 sn, iç içe kilit açık
+[    16.842 ms] [SISTEM ] yapısal analiz: A tamponu bir bağımlılık döngüsünün içinde
+[    18.693 ms] [SISTEM ] yapısal analiz: B tamponu bir bağımlılık döngüsünün içinde
+[    18.695 ms] [SISTEM ] yapısal analiz: iç içe kilit açık, kilitlenme riski yüksek
+[   119.086 ms] [DEADLOCK] KİLİTLENME #1 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[   119.088 ms] [DEADLOCK]   bloke iş parçacıkları: P1(A kilidi, 90 ms) P2(A kilidi, 89 ms) P3(B kilidi, 89 ms) P4(B kilidi, 89 ms) C1(A kilidi, 100 ms) C2(B kilidi, 98 ms, A kilidini tutuyor) C3(A kilidi, 98 ms, B kilidini tutuyor) C4(B kilidi, 100 ms) C5(A kilidi, 100 ms)
+[   119.296 ms] [DEADLOCK]   kaynak çekişmesi: A kilidi: 5 bekleyen, B kilidi: 4 bekleyen
+[   119.435 ms] [DEADLOCK]   çözüm: kurban C2, tuttuğu kilitler geri alınacak
+[   219.699 ms] [DEADLOCK] KİLİTLENME #2 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[   219.701 ms] [DEADLOCK]   bloke iş parçacıkları: P1(A kilidi, 88 ms) P2(A kilidi, 87 ms) P3(B kilidi, 87 ms) P4(B kilidi, 87 ms) C1(B kilidi, 96 ms, A kilidini tutuyor) C2(A kilidi, 88 ms) C3(B kilidi, 88 ms) C4(A kilidi, 96 ms, B kilidini tutuyor) C5(A kilidi, 87 ms)
+[   219.842 ms] [DEADLOCK]   kaynak çekişmesi: A kilidi: 5 bekleyen, B kilidi: 4 bekleyen
+[   219.974 ms] [DEADLOCK]   çözüm: kurban C1, tuttuğu kilitler geri alınacak
+[   320.050 ms] [DEADLOCK] KİLİTLENME #3 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[   320.051 ms] [DEADLOCK]   bloke iş parçacıkları: P1(A kilidi, 188 ms) P2(A kilidi, 188 ms) P3(B kilidi, 188 ms) P4(B kilidi, 188 ms) C1(A kilidi, 86 ms) C2(B kilidi, 95 ms, A kilidini tutuyor) C3(B kilidi, 188 ms) C4(A kilidi, 197 ms, B kilidini tutuyor) C5(A kilidi, 188 ms)
+[   321.515 ms] [DEADLOCK]   kaynak çekişmesi: A kilidi: 5 bekleyen, B kilidi: 4 bekleyen
+[   321.518 ms] [DEADLOCK]   çözüm: kurban C4, tuttuğu kilitler geri alınacak
+[   421.779 ms] [DEADLOCK] KİLİTLENME #4 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[   522.191 ms] [DEADLOCK] KİLİTLENME #5 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[   622.712 ms] [DEADLOCK] KİLİTLENME #6 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[   722.915 ms] [DEADLOCK] KİLİTLENME #7 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[   823.140 ms] [DEADLOCK] KİLİTLENME #8 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[   923.695 ms] [DEADLOCK] KİLİTLENME #9 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  1023.936 ms] [DEADLOCK] KİLİTLENME #10 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  1124.393 ms] [DEADLOCK] KİLİTLENME #11 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  1224.630 ms] [DEADLOCK] KİLİTLENME #12 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  1325.045 ms] [DEADLOCK] KİLİTLENME #13 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  1425.217 ms] [DEADLOCK] KİLİTLENME #14 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  1525.453 ms] [DEADLOCK] KİLİTLENME #15 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  1627.111 ms] [DEADLOCK] KİLİTLENME #16 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  1727.551 ms] [DEADLOCK] KİLİTLENME #17 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  1827.754 ms] [DEADLOCK] KİLİTLENME #18 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  1928.175 ms] [DEADLOCK] KİLİTLENME #19 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  2028.409 ms] [DEADLOCK] KİLİTLENME #20 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  2128.810 ms] [DEADLOCK] KİLİTLENME #21 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  2229.007 ms] [DEADLOCK] KİLİTLENME #22 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  2329.512 ms] [DEADLOCK] KİLİTLENME #23 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  2429.804 ms] [DEADLOCK] KİLİTLENME #24 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  2530.033 ms] [DEADLOCK] KİLİTLENME #25 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  2630.376 ms] [DEADLOCK] KİLİTLENME #26 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  2730.758 ms] [DEADLOCK] KİLİTLENME #27 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  2831.166 ms] [DEADLOCK] KİLİTLENME #28 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  2931.405 ms] [DEADLOCK] KİLİTLENME #29 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  3031.636 ms] [DEADLOCK] KİLİTLENME #30 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  3132.227 ms] [DEADLOCK] KİLİTLENME #31 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  3232.459 ms] [DEADLOCK] KİLİTLENME #32 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  3333.739 ms] [DEADLOCK] KİLİTLENME #33 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  3437.823 ms] [DEADLOCK] KİLİTLENME #34 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  3538.310 ms] [DEADLOCK] KİLİTLENME #35 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  3638.725 ms] [DEADLOCK] KİLİTLENME #36 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  3739.389 ms] [DEADLOCK] KİLİTLENME #37 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  3839.888 ms] [DEADLOCK] KİLİTLENME #38 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  3940.159 ms] [DEADLOCK] KİLİTLENME #39 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  4040.622 ms] [DEADLOCK] KİLİTLENME #40 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  4141.113 ms] [DEADLOCK] KİLİTLENME #41 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  4241.572 ms] [DEADLOCK] KİLİTLENME #42 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  4341.787 ms] [DEADLOCK] KİLİTLENME #43 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  4442.201 ms] [DEADLOCK] KİLİTLENME #44 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  4542.637 ms] [DEADLOCK] KİLİTLENME #45 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  4642.871 ms] [DEADLOCK] KİLİTLENME #46 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  4743.056 ms] [DEADLOCK] KİLİTLENME #47 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  4843.330 ms] [DEADLOCK] KİLİTLENME #48 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  4943.637 ms] [DEADLOCK] KİLİTLENME #49 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  5043.978 ms] [DEADLOCK] KİLİTLENME #50 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[  5144.528 ms] [DEADLOCK] KİLİTLENME #51 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[  5244.935 ms] [DEADLOCK] KİLİTLENME #52 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[  5345.163 ms] [DEADLOCK] KİLİTLENME #53 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  5445.550 ms] [DEADLOCK] KİLİTLENME #54 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[  5545.920 ms] [DEADLOCK] KİLİTLENME #55 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[  5646.293 ms] [DEADLOCK] KİLİTLENME #56 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  5746.467 ms] [DEADLOCK] KİLİTLENME #57 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[  5846.739 ms] [DEADLOCK] KİLİTLENME #58 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[  5947.092 ms] [DEADLOCK] KİLİTLENME #59 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  6047.719 ms] [DEADLOCK] KİLİTLENME #60 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[  6147.993 ms] [DEADLOCK] KİLİTLENME #61 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[  6248.186 ms] [DEADLOCK] KİLİTLENME #62 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  6348.524 ms] [DEADLOCK] KİLİTLENME #63 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[  6448.974 ms] [DEADLOCK] KİLİTLENME #64 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  6549.389 ms] [DEADLOCK] KİLİTLENME #65 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  6649.846 ms] [DEADLOCK] KİLİTLENME #66 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  6750.169 ms] [DEADLOCK] KİLİTLENME #67 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[  6850.418 ms] [DEADLOCK] KİLİTLENME #68 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[  6950.847 ms] [DEADLOCK] KİLİTLENME #69 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[  7051.204 ms] [DEADLOCK] KİLİTLENME #70 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[  7151.690 ms] [DEADLOCK] KİLİTLENME #71 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  7252.668 ms] [DEADLOCK] KİLİTLENME #72 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  7353.066 ms] [DEADLOCK] KİLİTLENME #73 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  7453.295 ms] [DEADLOCK] KİLİTLENME #74 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  7553.947 ms] [DEADLOCK] KİLİTLENME #75 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  7654.280 ms] [DEADLOCK] KİLİTLENME #76 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  7754.749 ms] [DEADLOCK] KİLİTLENME #77 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  7855.010 ms] [DEADLOCK] KİLİTLENME #78 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  7955.531 ms] [DEADLOCK] KİLİTLENME #79 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  8055.926 ms] [DEADLOCK] KİLİTLENME #80 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  8156.350 ms] [DEADLOCK] KİLİTLENME #81 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  8256.671 ms] [DEADLOCK] KİLİTLENME #82 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  8356.851 ms] [DEADLOCK] KİLİTLENME #83 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  8457.488 ms] [DEADLOCK] KİLİTLENME #84 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  8558.024 ms] [DEADLOCK] KİLİTLENME #85 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  8658.574 ms] [DEADLOCK] KİLİTLENME #86 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  8758.844 ms] [DEADLOCK] KİLİTLENME #87 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  8859.109 ms] [DEADLOCK] KİLİTLENME #88 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  8959.355 ms] [DEADLOCK] KİLİTLENME #89 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  9059.872 ms] [DEADLOCK] KİLİTLENME #90 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  9160.451 ms] [DEADLOCK] KİLİTLENME #91 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  9260.736 ms] [DEADLOCK] KİLİTLENME #92 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  9360.961 ms] [DEADLOCK] KİLİTLENME #93 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  9461.192 ms] [DEADLOCK] KİLİTLENME #94 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  9561.701 ms] [DEADLOCK] KİLİTLENME #95 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  9661.906 ms] [DEADLOCK] KİLİTLENME #96 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[  9762.348 ms] [DEADLOCK] KİLİTLENME #97 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[  9862.582 ms] [DEADLOCK] KİLİTLENME #98 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[  9963.096 ms] [DEADLOCK] KİLİTLENME #99 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 10063.547 ms] [DEADLOCK] KİLİTLENME #100 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 10163.800 ms] [DEADLOCK] KİLİTLENME #101 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 10264.282 ms] [DEADLOCK] KİLİTLENME #102 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 10364.548 ms] [DEADLOCK] KİLİTLENME #103 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 10464.989 ms] [DEADLOCK] KİLİTLENME #104 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 10565.721 ms] [DEADLOCK] KİLİTLENME #105 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 10665.968 ms] [DEADLOCK] KİLİTLENME #106 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 10766.519 ms] [DEADLOCK] KİLİTLENME #107 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 10866.949 ms] [DEADLOCK] KİLİTLENME #108 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 10967.290 ms] [DEADLOCK] KİLİTLENME #109 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 11067.546 ms] [DEADLOCK] KİLİTLENME #110 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 11168.141 ms] [DEADLOCK] KİLİTLENME #111 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 11269.232 ms] [DEADLOCK] KİLİTLENME #112 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 11369.586 ms] [DEADLOCK] KİLİTLENME #113 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 11469.953 ms] [DEADLOCK] KİLİTLENME #114 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 11570.707 ms] [DEADLOCK] KİLİTLENME #115 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 11672.031 ms] [DEADLOCK] KİLİTLENME #116 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 11772.411 ms] [DEADLOCK] KİLİTLENME #117 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 11872.710 ms] [DEADLOCK] KİLİTLENME #118 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 11973.078 ms] [DEADLOCK] KİLİTLENME #119 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 12073.325 ms] [DEADLOCK] KİLİTLENME #120 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 12173.659 ms] [DEADLOCK] KİLİTLENME #121 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 12273.874 ms] [DEADLOCK] KİLİTLENME #122 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 12374.274 ms] [DEADLOCK] KİLİTLENME #123 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 12474.616 ms] [DEADLOCK] KİLİTLENME #124 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 12575.092 ms] [DEADLOCK] KİLİTLENME #125 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 12675.329 ms] [DEADLOCK] KİLİTLENME #126 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 12775.843 ms] [DEADLOCK] KİLİTLENME #127 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 12876.093 ms] [DEADLOCK] KİLİTLENME #128 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 12976.489 ms] [DEADLOCK] KİLİTLENME #129 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 13076.825 ms] [DEADLOCK] KİLİTLENME #130 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 13177.249 ms] [DEADLOCK] KİLİTLENME #131 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 13277.558 ms] [DEADLOCK] KİLİTLENME #132 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 13377.827 ms] [DEADLOCK] KİLİTLENME #133 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 13478.763 ms] [DEADLOCK] KİLİTLENME #134 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 13579.206 ms] [DEADLOCK] KİLİTLENME #135 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 13679.478 ms] [DEADLOCK] KİLİTLENME #136 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 13780.376 ms] [DEADLOCK] KİLİTLENME #137 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 13880.863 ms] [DEADLOCK] KİLİTLENME #138 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 13981.538 ms] [DEADLOCK] KİLİTLENME #139 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 14081.843 ms] [DEADLOCK] KİLİTLENME #140 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 14184.603 ms] [DEADLOCK] KİLİTLENME #141 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 14284.901 ms] [DEADLOCK] KİLİTLENME #142 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 14387.185 ms] [DEADLOCK] KİLİTLENME #143 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 14488.049 ms] [DEADLOCK] KİLİTLENME #144 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 14588.335 ms] [DEADLOCK] KİLİTLENME #145 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 14688.578 ms] [DEADLOCK] KİLİTLENME #146 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 14789.147 ms] [DEADLOCK] KİLİTLENME #147 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 14889.489 ms] [DEADLOCK] KİLİTLENME #148 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 14989.663 ms] [DEADLOCK] KİLİTLENME #149 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 15089.880 ms] [DEADLOCK] KİLİTLENME #150 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 15190.295 ms] [DEADLOCK] KİLİTLENME #151 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 15290.896 ms] [DEADLOCK] KİLİTLENME #152 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 15391.262 ms] [DEADLOCK] KİLİTLENME #153 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 15491.693 ms] [DEADLOCK] KİLİTLENME #154 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 15592.328 ms] [DEADLOCK] KİLİTLENME #155 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[ 15692.572 ms] [DEADLOCK] KİLİTLENME #156 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 15792.881 ms] [DEADLOCK] KİLİTLENME #157 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 15894.174 ms] [DEADLOCK] KİLİTLENME #158 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 15998.199 ms] [DEADLOCK] KİLİTLENME #159 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 16098.512 ms] [DEADLOCK] KİLİTLENME #160 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 16198.789 ms] [DEADLOCK] KİLİTLENME #161 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 16299.191 ms] [DEADLOCK] KİLİTLENME #162 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 16399.984 ms] [DEADLOCK] KİLİTLENME #163 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 16500.719 ms] [DEADLOCK] KİLİTLENME #164 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 16600.915 ms] [DEADLOCK] KİLİTLENME #165 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 16701.153 ms] [DEADLOCK] KİLİTLENME #166 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 16801.373 ms] [DEADLOCK] KİLİTLENME #167 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 16904.648 ms] [DEADLOCK] KİLİTLENME #168 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 17005.754 ms] [DEADLOCK] KİLİTLENME #169 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[ 17105.988 ms] [DEADLOCK] KİLİTLENME #170 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 17206.288 ms] [DEADLOCK] KİLİTLENME #171 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 17307.034 ms] [DEADLOCK] KİLİTLENME #172 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 17407.272 ms] [DEADLOCK] KİLİTLENME #173 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 17507.692 ms] [DEADLOCK] KİLİTLENME #174 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 17607.928 ms] [DEADLOCK] KİLİTLENME #175 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 17708.570 ms] [DEADLOCK] KİLİTLENME #176 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 17809.291 ms] [DEADLOCK] KİLİTLENME #177 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 17909.476 ms] [DEADLOCK] KİLİTLENME #178 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 18009.794 ms] [DEADLOCK] KİLİTLENME #179 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 18111.502 ms] [DEADLOCK] KİLİTLENME #180 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 18211.739 ms] [DEADLOCK] KİLİTLENME #181 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 18312.407 ms] [DEADLOCK] KİLİTLENME #182 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 18412.662 ms] [DEADLOCK] KİLİTLENME #183 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 18516.172 ms] [DEADLOCK] KİLİTLENME #184 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 18616.541 ms] [DEADLOCK] KİLİTLENME #185 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 18717.221 ms] [DEADLOCK] KİLİTLENME #186 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 18819.485 ms] [DEADLOCK] KİLİTLENME #187 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 18919.898 ms] [DEADLOCK] KİLİTLENME #188 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 19020.541 ms] [DEADLOCK] KİLİTLENME #189 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 19124.738 ms] [DEADLOCK] KİLİTLENME #190 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 19227.070 ms] [DEADLOCK] KİLİTLENME #191 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 19329.117 ms] [DEADLOCK] KİLİTLENME #192 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 19429.790 ms] [DEADLOCK] KİLİTLENME #193 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 19531.922 ms] [DEADLOCK] KİLİTLENME #194 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 19632.155 ms] [DEADLOCK] KİLİTLENME #195 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[ 19732.480 ms] [DEADLOCK] KİLİTLENME #196 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 19833.361 ms] [DEADLOCK] KİLİTLENME #197 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 19933.554 ms] [DEADLOCK] KİLİTLENME #198 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 20033.800 ms] [DEADLOCK] KİLİTLENME #199 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 20134.547 ms] [DEADLOCK] KİLİTLENME #200 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 20234.804 ms] [DEADLOCK] KİLİTLENME #201 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 20336.909 ms] [DEADLOCK] KİLİTLENME #202 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 20437.184 ms] [DEADLOCK] KİLİTLENME #203 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 20537.608 ms] [DEADLOCK] KİLİTLENME #204 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 20639.135 ms] [DEADLOCK] KİLİTLENME #205 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 20739.716 ms] [DEADLOCK] KİLİTLENME #206 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 20840.154 ms] [DEADLOCK] KİLİTLENME #207 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 20940.564 ms] [DEADLOCK] KİLİTLENME #208 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 21040.964 ms] [DEADLOCK] KİLİTLENME #209 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 21141.189 ms] [DEADLOCK] KİLİTLENME #210 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 21241.632 ms] [DEADLOCK] KİLİTLENME #211 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 21342.062 ms] [DEADLOCK] KİLİTLENME #212 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 21442.738 ms] [DEADLOCK] KİLİTLENME #213 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 21542.965 ms] [DEADLOCK] KİLİTLENME #214 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 21643.427 ms] [DEADLOCK] KİLİTLENME #215 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 21743.855 ms] [DEADLOCK] KİLİTLENME #216 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 21844.061 ms] [DEADLOCK] KİLİTLENME #217 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 21944.951 ms] [DEADLOCK] KİLİTLENME #218 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 22045.339 ms] [DEADLOCK] KİLİTLENME #219 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 22145.870 ms] [DEADLOCK] KİLİTLENME #220 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 22247.114 ms] [DEADLOCK] KİLİTLENME #221 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 22347.638 ms] [DEADLOCK] KİLİTLENME #222 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 22447.880 ms] [DEADLOCK] KİLİTLENME #223 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 22548.579 ms] [DEADLOCK] KİLİTLENME #224 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 22648.806 ms] [DEADLOCK] KİLİTLENME #225 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 22749.448 ms] [DEADLOCK] KİLİTLENME #226 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 22849.681 ms] [DEADLOCK] KİLİTLENME #227 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 22950.175 ms] [DEADLOCK] KİLİTLENME #228 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 23050.410 ms] [DEADLOCK] KİLİTLENME #229 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 23150.812 ms] [DEADLOCK] KİLİTLENME #230 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 23251.242 ms] [DEADLOCK] KİLİTLENME #231 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 23351.812 ms] [DEADLOCK] KİLİTLENME #232 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 23451.974 ms] [DEADLOCK] KİLİTLENME #233 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 23552.256 ms] [DEADLOCK] KİLİTLENME #234 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 23652.531 ms] [DEADLOCK] KİLİTLENME #235 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 23752.955 ms] [DEADLOCK] KİLİTLENME #236 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 23853.386 ms] [DEADLOCK] KİLİTLENME #237 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 23953.629 ms] [DEADLOCK] KİLİTLENME #238 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 24054.354 ms] [DEADLOCK] KİLİTLENME #239 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 24154.615 ms] [DEADLOCK] KİLİTLENME #240 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 24255.245 ms] [DEADLOCK] KİLİTLENME #241 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 24355.510 ms] [DEADLOCK] KİLİTLENME #242 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 24455.927 ms] [DEADLOCK] KİLİTLENME #243 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 24556.375 ms] [DEADLOCK] KİLİTLENME #244 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 24656.605 ms] [DEADLOCK] KİLİTLENME #245 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 24756.952 ms] [DEADLOCK] KİLİTLENME #246 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 24857.277 ms] [DEADLOCK] KİLİTLENME #247 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 24957.649 ms] [DEADLOCK] KİLİTLENME #248 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 25057.840 ms] [DEADLOCK] KİLİTLENME #249 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 25158.088 ms] [DEADLOCK] KİLİTLENME #250 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 25258.476 ms] [DEADLOCK] KİLİTLENME #251 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 25358.995 ms] [DEADLOCK] KİLİTLENME #252 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 25459.226 ms] [DEADLOCK] KİLİTLENME #253 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 25559.499 ms] [DEADLOCK] KİLİTLENME #254 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 25660.233 ms] [DEADLOCK] KİLİTLENME #255 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 25760.456 ms] [DEADLOCK] KİLİTLENME #256 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 25860.734 ms] [DEADLOCK] KİLİTLENME #257 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 25960.955 ms] [DEADLOCK] KİLİTLENME #258 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 26061.892 ms] [DEADLOCK] KİLİTLENME #259 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 26162.590 ms] [DEADLOCK] KİLİTLENME #260 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 26262.827 ms] [DEADLOCK] KİLİTLENME #261 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 26363.910 ms] [DEADLOCK] KİLİTLENME #262 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 26464.154 ms] [DEADLOCK] KİLİTLENME #263 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 26565.041 ms] [DEADLOCK] KİLİTLENME #264 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 26665.704 ms] [DEADLOCK] KİLİTLENME #265 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 26766.235 ms] [DEADLOCK] KİLİTLENME #266 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 26866.470 ms] [DEADLOCK] KİLİTLENME #267 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 26966.999 ms] [DEADLOCK] KİLİTLENME #268 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 27067.209 ms] [DEADLOCK] KİLİTLENME #269 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 27167.806 ms] [DEADLOCK] KİLİTLENME #270 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 27268.016 ms] [DEADLOCK] KİLİTLENME #271 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 27368.362 ms] [DEADLOCK] KİLİTLENME #272 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 27468.647 ms] [DEADLOCK] KİLİTLENME #273 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 27568.834 ms] [DEADLOCK] KİLİTLENME #274 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 27669.512 ms] [DEADLOCK] KİLİTLENME #275 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 27796.224 ms] [DEADLOCK] KİLİTLENME #276 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 27956.654 ms] [DEADLOCK] KİLİTLENME #277 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 28096.888 ms] [DEADLOCK] KİLİTLENME #278 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 28200.193 ms] [DEADLOCK] KİLİTLENME #279 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 28300.568 ms] [DEADLOCK] KİLİTLENME #280 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 28428.497 ms] [DEADLOCK] KİLİTLENME #281 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 28540.684 ms] [DEADLOCK] KİLİTLENME #282 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[ 28642.117 ms] [DEADLOCK] KİLİTLENME #283 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 28742.379 ms] [DEADLOCK] KİLİTLENME #284 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 28844.297 ms] [DEADLOCK] KİLİTLENME #285 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A tamponunda yer)-> C1
+[ 28944.651 ms] [DEADLOCK] KİLİTLENME #286 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 29045.162 ms] [DEADLOCK] KİLİTLENME #287 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 29145.386 ms] [DEADLOCK] KİLİTLENME #288 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 29245.708 ms] [DEADLOCK] KİLİTLENME #289 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 29352.640 ms] [DEADLOCK] KİLİTLENME #290 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 29452.984 ms] [DEADLOCK] KİLİTLENME #291 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 29553.303 ms] [DEADLOCK] KİLİTLENME #292 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 29653.602 ms] [DEADLOCK] KİLİTLENME #293 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 29761.705 ms] [DEADLOCK] KİLİTLENME #294 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 29863.923 ms] [DEADLOCK] KİLİTLENME #295 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 29964.243 ms] [DEADLOCK] KİLİTLENME #296 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 30064.476 ms] [DEADLOCK] KİLİTLENME #297 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 30164.709 ms] [DEADLOCK] KİLİTLENME #298 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 30265.031 ms] [DEADLOCK] KİLİTLENME #299 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 30366.036 ms] [DEADLOCK] KİLİTLENME #300 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 30466.270 ms] [DEADLOCK] KİLİTLENME #301 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 30567.338 ms] [DEADLOCK] KİLİTLENME #302 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 30667.597 ms] [DEADLOCK] KİLİTLENME #303 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 30768.022 ms] [DEADLOCK] KİLİTLENME #304 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 30868.304 ms] [DEADLOCK] KİLİTLENME #305 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 30968.555 ms] [DEADLOCK] KİLİTLENME #306 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[ 31068.759 ms] [DEADLOCK] KİLİTLENME #307 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 31176.844 ms] [DEADLOCK] KİLİTLENME #308 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 31285.849 ms] [DEADLOCK] KİLİTLENME #309 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A tamponunda yer)-> C1
+[ 31386.645 ms] [DEADLOCK] KİLİTLENME #310 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 31487.487 ms] [DEADLOCK] KİLİTLENME #311 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 31587.776 ms] [DEADLOCK] KİLİTLENME #312 döngüsel bekleme: C1 -(B tamponunda yer)-> C3 -(A kilidi)-> C1
+[ 31688.024 ms] [DEADLOCK] KİLİTLENME #313 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 31788.806 ms] [DEADLOCK] KİLİTLENME #314 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 31889.505 ms] [DEADLOCK] KİLİTLENME #315 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 31991.227 ms] [DEADLOCK] KİLİTLENME #316 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 32091.517 ms] [DEADLOCK] KİLİTLENME #317 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 32191.855 ms] [DEADLOCK] KİLİTLENME #318 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 32292.574 ms] [DEADLOCK] KİLİTLENME #319 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 32392.763 ms] [DEADLOCK] KİLİTLENME #320 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 32493.134 ms] [DEADLOCK] KİLİTLENME #321 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 32593.363 ms] [DEADLOCK] KİLİTLENME #322 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 32693.593 ms] [DEADLOCK] KİLİTLENME #323 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 32794.547 ms] [DEADLOCK] KİLİTLENME #324 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 32903.920 ms] [DEADLOCK] KİLİTLENME #325 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 33004.223 ms] [DEADLOCK] KİLİTLENME #326 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 33104.485 ms] [DEADLOCK] KİLİTLENME #327 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 33204.747 ms] [DEADLOCK] KİLİTLENME #328 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 33305.104 ms] [DEADLOCK] KİLİTLENME #329 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 33405.517 ms] [DEADLOCK] KİLİTLENME #330 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 33505.812 ms] [DEADLOCK] KİLİTLENME #331 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 33606.241 ms] [DEADLOCK] KİLİTLENME #332 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 33706.736 ms] [DEADLOCK] KİLİTLENME #333 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 33807.237 ms] [DEADLOCK] KİLİTLENME #334 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 33907.431 ms] [DEADLOCK] KİLİTLENME #335 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 34007.707 ms] [DEADLOCK] KİLİTLENME #336 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 34108.183 ms] [DEADLOCK] KİLİTLENME #337 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 34208.574 ms] [DEADLOCK] KİLİTLENME #338 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 34309.200 ms] [DEADLOCK] KİLİTLENME #339 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 34413.930 ms] [DEADLOCK] KİLİTLENME #340 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 34526.277 ms] [DEADLOCK] KİLİTLENME #341 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 34626.834 ms] [DEADLOCK] KİLİTLENME #342 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 34727.580 ms] [DEADLOCK] KİLİTLENME #343 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 34827.828 ms] [DEADLOCK] KİLİTLENME #344 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 34928.124 ms] [DEADLOCK] KİLİTLENME #345 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 35028.374 ms] [DEADLOCK] KİLİTLENME #346 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 35128.849 ms] [DEADLOCK] KİLİTLENME #347 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 35229.452 ms] [DEADLOCK] KİLİTLENME #348 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 35329.765 ms] [DEADLOCK] KİLİTLENME #349 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 35430.064 ms] [DEADLOCK] KİLİTLENME #350 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 35530.410 ms] [DEADLOCK] KİLİTLENME #351 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 35630.715 ms] [DEADLOCK] KİLİTLENME #352 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 35731.584 ms] [DEADLOCK] KİLİTLENME #353 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 35832.025 ms] [DEADLOCK] KİLİTLENME #354 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 35932.317 ms] [DEADLOCK] KİLİTLENME #355 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 36033.280 ms] [DEADLOCK] KİLİTLENME #356 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 36133.968 ms] [DEADLOCK] KİLİTLENME #357 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 36234.677 ms] [DEADLOCK] KİLİTLENME #358 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 36334.917 ms] [DEADLOCK] KİLİTLENME #359 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 36435.319 ms] [DEADLOCK] KİLİTLENME #360 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 36535.569 ms] [DEADLOCK] KİLİTLENME #361 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 36635.877 ms] [DEADLOCK] KİLİTLENME #362 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 36736.487 ms] [DEADLOCK] KİLİTLENME #363 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 36836.864 ms] [DEADLOCK] KİLİTLENME #364 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 36937.055 ms] [DEADLOCK] KİLİTLENME #365 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 37037.754 ms] [DEADLOCK] KİLİTLENME #366 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 37138.051 ms] [DEADLOCK] KİLİTLENME #367 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 37238.491 ms] [DEADLOCK] KİLİTLENME #368 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 37339.163 ms] [DEADLOCK] KİLİTLENME #369 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 37439.448 ms] [DEADLOCK] KİLİTLENME #370 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 37539.818 ms] [DEADLOCK] KİLİTLENME #371 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 37640.244 ms] [DEADLOCK] KİLİTLENME #372 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 37740.634 ms] [DEADLOCK] KİLİTLENME #373 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 37840.990 ms] [DEADLOCK] KİLİTLENME #374 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 37941.305 ms] [DEADLOCK] KİLİTLENME #375 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 38041.533 ms] [DEADLOCK] KİLİTLENME #376 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 38141.981 ms] [DEADLOCK] KİLİTLENME #377 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 38242.375 ms] [DEADLOCK] KİLİTLENME #378 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 38342.722 ms] [DEADLOCK] KİLİTLENME #379 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 38443.261 ms] [DEADLOCK] KİLİTLENME #380 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 38543.480 ms] [DEADLOCK] KİLİTLENME #381 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 38644.222 ms] [DEADLOCK] KİLİTLENME #382 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 38744.493 ms] [DEADLOCK] KİLİTLENME #383 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 38844.821 ms] [DEADLOCK] KİLİTLENME #384 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 38945.148 ms] [DEADLOCK] KİLİTLENME #385 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 39045.788 ms] [DEADLOCK] KİLİTLENME #386 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 39146.202 ms] [DEADLOCK] KİLİTLENME #387 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 39246.665 ms] [DEADLOCK] KİLİTLENME #388 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 39346.887 ms] [DEADLOCK] KİLİTLENME #389 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 39447.211 ms] [DEADLOCK] KİLİTLENME #390 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 39547.440 ms] [DEADLOCK] KİLİTLENME #391 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 39648.007 ms] [DEADLOCK] KİLİTLENME #392 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 39748.375 ms] [DEADLOCK] KİLİTLENME #393 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 39848.793 ms] [DEADLOCK] KİLİTLENME #394 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 39949.114 ms] [DEADLOCK] KİLİTLENME #395 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 40049.294 ms] [DEADLOCK] KİLİTLENME #396 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 40150.141 ms] [DEADLOCK] KİLİTLENME #397 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 40250.570 ms] [DEADLOCK] KİLİTLENME #398 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 40350.825 ms] [DEADLOCK] KİLİTLENME #399 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 40453.888 ms] [DEADLOCK] KİLİTLENME #400 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 40554.520 ms] [DEADLOCK] KİLİTLENME #401 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 40654.811 ms] [DEADLOCK] KİLİTLENME #402 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 40755.079 ms] [DEADLOCK] KİLİTLENME #403 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 40855.334 ms] [DEADLOCK] KİLİTLENME #404 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 40955.585 ms] [DEADLOCK] KİLİTLENME #405 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 41056.080 ms] [DEADLOCK] KİLİTLENME #406 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 41156.664 ms] [DEADLOCK] KİLİTLENME #407 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 41256.872 ms] [DEADLOCK] KİLİTLENME #408 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 41357.301 ms] [DEADLOCK] KİLİTLENME #409 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 41457.502 ms] [DEADLOCK] KİLİTLENME #410 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 41558.038 ms] [DEADLOCK] KİLİTLENME #411 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 41658.229 ms] [DEADLOCK] KİLİTLENME #412 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 41758.731 ms] [DEADLOCK] KİLİTLENME #413 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 41858.998 ms] [DEADLOCK] KİLİTLENME #414 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 41963.441 ms] [DEADLOCK] KİLİTLENME #415 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 42064.065 ms] [DEADLOCK] KİLİTLENME #416 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 42166.443 ms] [DEADLOCK] KİLİTLENME #417 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 42266.802 ms] [DEADLOCK] KİLİTLENME #418 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 42369.270 ms] [DEADLOCK] KİLİTLENME #419 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 42469.541 ms] [DEADLOCK] KİLİTLENME #420 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 42571.133 ms] [DEADLOCK] KİLİTLENME #421 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 42672.805 ms] [DEADLOCK] KİLİTLENME #422 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 42773.242 ms] [DEADLOCK] KİLİTLENME #423 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 42873.785 ms] [DEADLOCK] KİLİTLENME #424 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 42974.614 ms] [DEADLOCK] KİLİTLENME #425 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 43074.973 ms] [DEADLOCK] KİLİTLENME #426 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 43176.892 ms] [DEADLOCK] KİLİTLENME #427 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 43277.208 ms] [DEADLOCK] KİLİTLENME #428 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 43417.550 ms] [DEADLOCK] KİLİTLENME #429 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 43518.027 ms] [DEADLOCK] KİLİTLENME #430 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 43618.353 ms] [DEADLOCK] KİLİTLENME #431 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 43718.655 ms] [DEADLOCK] KİLİTLENME #432 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 43818.946 ms] [DEADLOCK] KİLİTLENME #433 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 43919.579 ms] [DEADLOCK] KİLİTLENME #434 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 44019.750 ms] [DEADLOCK] KİLİTLENME #435 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 44120.157 ms] [DEADLOCK] KİLİTLENME #436 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 44220.953 ms] [DEADLOCK] KİLİTLENME #437 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 44321.215 ms] [DEADLOCK] KİLİTLENME #438 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 44421.707 ms] [DEADLOCK] KİLİTLENME #439 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 44521.942 ms] [DEADLOCK] KİLİTLENME #440 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 44622.470 ms] [DEADLOCK] KİLİTLENME #441 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 44722.816 ms] [DEADLOCK] KİLİTLENME #442 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 44823.039 ms] [DEADLOCK] KİLİTLENME #443 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 44923.291 ms] [DEADLOCK] KİLİTLENME #444 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 45023.816 ms] [DEADLOCK] KİLİTLENME #445 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 45124.249 ms] [DEADLOCK] KİLİTLENME #446 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 45224.549 ms] [DEADLOCK] KİLİTLENME #447 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 45324.980 ms] [DEADLOCK] KİLİTLENME #448 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 45425.252 ms] [DEADLOCK] KİLİTLENME #449 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 45526.402 ms] [DEADLOCK] KİLİTLENME #450 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 45628.785 ms] [DEADLOCK] KİLİTLENME #451 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 45728.986 ms] [DEADLOCK] KİLİTLENME #452 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 45829.342 ms] [DEADLOCK] KİLİTLENME #453 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 45929.942 ms] [DEADLOCK] KİLİTLENME #454 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 46030.528 ms] [DEADLOCK] KİLİTLENME #455 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 46130.859 ms] [DEADLOCK] KİLİTLENME #456 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 46231.073 ms] [DEADLOCK] KİLİTLENME #457 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 46331.283 ms] [DEADLOCK] KİLİTLENME #458 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 46431.680 ms] [DEADLOCK] KİLİTLENME #459 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 46531.857 ms] [DEADLOCK] KİLİTLENME #460 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 46632.292 ms] [DEADLOCK] KİLİTLENME #461 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 46732.705 ms] [DEADLOCK] KİLİTLENME #462 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 46832.933 ms] [DEADLOCK] KİLİTLENME #463 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 46933.210 ms] [DEADLOCK] KİLİTLENME #464 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 47033.634 ms] [DEADLOCK] KİLİTLENME #465 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 47133.859 ms] [DEADLOCK] KİLİTLENME #466 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 47234.243 ms] [DEADLOCK] KİLİTLENME #467 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 47334.710 ms] [DEADLOCK] KİLİTLENME #468 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 47435.005 ms] [DEADLOCK] KİLİTLENME #469 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 47535.812 ms] [DEADLOCK] KİLİTLENME #470 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 47636.020 ms] [DEADLOCK] KİLİTLENME #471 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 47736.486 ms] [DEADLOCK] KİLİTLENME #472 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 47837.148 ms] [DEADLOCK] KİLİTLENME #473 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 47938.072 ms] [DEADLOCK] KİLİTLENME #474 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 48038.424 ms] [DEADLOCK] KİLİTLENME #475 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 48138.792 ms] [DEADLOCK] KİLİTLENME #476 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 48239.027 ms] [DEADLOCK] KİLİTLENME #477 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 48339.365 ms] [DEADLOCK] KİLİTLENME #478 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 48439.887 ms] [DEADLOCK] KİLİTLENME #479 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 48540.371 ms] [DEADLOCK] KİLİTLENME #480 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 48640.617 ms] [DEADLOCK] KİLİTLENME #481 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 48740.882 ms] [DEADLOCK] KİLİTLENME #482 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 48841.222 ms] [DEADLOCK] KİLİTLENME #483 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 48941.898 ms] [DEADLOCK] KİLİTLENME #484 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 49042.213 ms] [DEADLOCK] KİLİTLENME #485 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 49142.480 ms] [DEADLOCK] KİLİTLENME #486 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 49242.772 ms] [DEADLOCK] KİLİTLENME #487 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 49343.035 ms] [DEADLOCK] KİLİTLENME #488 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 49443.263 ms] [DEADLOCK] KİLİTLENME #489 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 49544.360 ms] [DEADLOCK] KİLİTLENME #490 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 49644.644 ms] [DEADLOCK] KİLİTLENME #491 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 49744.877 ms] [DEADLOCK] KİLİTLENME #492 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 49845.255 ms] [DEADLOCK] KİLİTLENME #493 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 49945.461 ms] [DEADLOCK] KİLİTLENME #494 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 50046.177 ms] [DEADLOCK] KİLİTLENME #495 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 50146.417 ms] [DEADLOCK] KİLİTLENME #496 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 50246.767 ms] [DEADLOCK] KİLİTLENME #497 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 50347.010 ms] [DEADLOCK] KİLİTLENME #498 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 50447.232 ms] [DEADLOCK] KİLİTLENME #499 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 50547.618 ms] [DEADLOCK] KİLİTLENME #500 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 50648.267 ms] [DEADLOCK] KİLİTLENME #501 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 50748.714 ms] [DEADLOCK] KİLİTLENME #502 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 50849.262 ms] [DEADLOCK] KİLİTLENME #503 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 50949.755 ms] [DEADLOCK] KİLİTLENME #504 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 51050.215 ms] [DEADLOCK] KİLİTLENME #505 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 51150.771 ms] [DEADLOCK] KİLİTLENME #506 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 51251.003 ms] [DEADLOCK] KİLİTLENME #507 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 51351.710 ms] [DEADLOCK] KİLİTLENME #508 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 51452.087 ms] [DEADLOCK] KİLİTLENME #509 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 51552.608 ms] [DEADLOCK] KİLİTLENME #510 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 51652.905 ms] [DEADLOCK] KİLİTLENME #511 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 51753.381 ms] [DEADLOCK] KİLİTLENME #512 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 51853.636 ms] [DEADLOCK] KİLİTLENME #513 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 51954.034 ms] [DEADLOCK] KİLİTLENME #514 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 52054.426 ms] [DEADLOCK] KİLİTLENME #515 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 52154.718 ms] [DEADLOCK] KİLİTLENME #516 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 52254.970 ms] [DEADLOCK] KİLİTLENME #517 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 52355.397 ms] [DEADLOCK] KİLİTLENME #518 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 52456.140 ms] [DEADLOCK] KİLİTLENME #519 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 52556.409 ms] [DEADLOCK] KİLİTLENME #520 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 52656.900 ms] [DEADLOCK] KİLİTLENME #521 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 52757.331 ms] [DEADLOCK] KİLİTLENME #522 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 52857.589 ms] [DEADLOCK] KİLİTLENME #523 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 52957.989 ms] [DEADLOCK] KİLİTLENME #524 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 53058.294 ms] [DEADLOCK] KİLİTLENME #525 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 53158.556 ms] [DEADLOCK] KİLİTLENME #526 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 53258.792 ms] [DEADLOCK] KİLİTLENME #527 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 53359.022 ms] [DEADLOCK] KİLİTLENME #528 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 53459.996 ms] [DEADLOCK] KİLİTLENME #529 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 53560.264 ms] [DEADLOCK] KİLİTLENME #530 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 53660.621 ms] [DEADLOCK] KİLİTLENME #531 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 53760.956 ms] [DEADLOCK] KİLİTLENME #532 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 53861.148 ms] [DEADLOCK] KİLİTLENME #533 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 53961.890 ms] [DEADLOCK] KİLİTLENME #534 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 54062.108 ms] [DEADLOCK] KİLİTLENME #535 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 54162.281 ms] [DEADLOCK] KİLİTLENME #536 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 54262.768 ms] [DEADLOCK] KİLİTLENME #537 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 54363.353 ms] [DEADLOCK] KİLİTLENME #538 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 54465.013 ms] [DEADLOCK] KİLİTLENME #539 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 54565.549 ms] [DEADLOCK] KİLİTLENME #540 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 54665.976 ms] [DEADLOCK] KİLİTLENME #541 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 54766.208 ms] [DEADLOCK] KİLİTLENME #542 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 54866.564 ms] [DEADLOCK] KİLİTLENME #543 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 54966.954 ms] [DEADLOCK] KİLİTLENME #544 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 55067.274 ms] [DEADLOCK] KİLİTLENME #545 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 55167.533 ms] [DEADLOCK] KİLİTLENME #546 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 55267.703 ms] [DEADLOCK] KİLİTLENME #547 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 55368.296 ms] [DEADLOCK] KİLİTLENME #548 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 55468.680 ms] [DEADLOCK] KİLİTLENME #549 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 55568.868 ms] [DEADLOCK] KİLİTLENME #550 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 55669.396 ms] [DEADLOCK] KİLİTLENME #551 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 55769.650 ms] [DEADLOCK] KİLİTLENME #552 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 55870.303 ms] [DEADLOCK] KİLİTLENME #553 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 55970.536 ms] [DEADLOCK] KİLİTLENME #554 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 56070.803 ms] [DEADLOCK] KİLİTLENME #555 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 56171.319 ms] [DEADLOCK] KİLİTLENME #556 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 56271.557 ms] [DEADLOCK] KİLİTLENME #557 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 56372.329 ms] [DEADLOCK] KİLİTLENME #558 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 56472.609 ms] [DEADLOCK] KİLİTLENME #559 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 56572.932 ms] [DEADLOCK] KİLİTLENME #560 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 56673.354 ms] [DEADLOCK] KİLİTLENME #561 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 56773.555 ms] [DEADLOCK] KİLİTLENME #562 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 56874.042 ms] [DEADLOCK] KİLİTLENME #563 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 56974.512 ms] [DEADLOCK] KİLİTLENME #564 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 57074.801 ms] [DEADLOCK] KİLİTLENME #565 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 57175.021 ms] [DEADLOCK] KİLİTLENME #566 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 57275.330 ms] [DEADLOCK] KİLİTLENME #567 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 57375.751 ms] [DEADLOCK] KİLİTLENME #568 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 57476.014 ms] [DEADLOCK] KİLİTLENME #569 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 57576.459 ms] [DEADLOCK] KİLİTLENME #570 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 57676.658 ms] [DEADLOCK] KİLİTLENME #571 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 57776.896 ms] [DEADLOCK] KİLİTLENME #572 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 57877.403 ms] [DEADLOCK] KİLİTLENME #573 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 57977.672 ms] [DEADLOCK] KİLİTLENME #574 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 58077.916 ms] [DEADLOCK] KİLİTLENME #575 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 58178.307 ms] [DEADLOCK] KİLİTLENME #576 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 58279.719 ms] [DEADLOCK] KİLİTLENME #577 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 58380.158 ms] [DEADLOCK] KİLİTLENME #578 döngüsel bekleme: C1 -(B tamponunda yer)-> C4 -(A kilidi)-> C1
+[ 58483.400 ms] [DEADLOCK] KİLİTLENME #579 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 58583.713 ms] [DEADLOCK] KİLİTLENME #580 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A kilidi)-> C2
+[ 58684.138 ms] [DEADLOCK] KİLİTLENME #581 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A tamponunda yer)-> C1
+[ 58784.586 ms] [DEADLOCK] KİLİTLENME #582 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 58884.994 ms] [DEADLOCK] KİLİTLENME #583 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 58985.646 ms] [DEADLOCK] KİLİTLENME #584 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 59085.884 ms] [DEADLOCK] KİLİTLENME #585 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 59186.202 ms] [DEADLOCK] KİLİTLENME #586 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 59286.668 ms] [DEADLOCK] KİLİTLENME #587 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 59387.106 ms] [DEADLOCK] KİLİTLENME #588 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A kilidi)-> C2
+[ 59487.323 ms] [DEADLOCK] KİLİTLENME #589 döngüsel bekleme: C2 -(B tamponunda yer)-> C4 -(A kilidi)-> C2
+[ 59587.652 ms] [DEADLOCK] KİLİTLENME #590 döngüsel bekleme: C2 -(B tamponunda yer)-> C3 -(A kilidi)-> C2
+[ 59688.016 ms] [DEADLOCK] KİLİTLENME #591 döngüsel bekleme: C1 -(B kilidi)-> C4 -(A kilidi)-> C1
+[ 59788.504 ms] [DEADLOCK] KİLİTLENME #592 döngüsel bekleme: C2 -(B kilidi)-> C4 -(A tamponunda yer)-> C2
+[ 59888.864 ms] [DEADLOCK] KİLİTLENME #593 döngüsel bekleme: C1 -(B kilidi)-> C3 -(A kilidi)-> C1
+[ 59989.293 ms] [DEADLOCK] KİLİTLENME #594 döngüsel bekleme: C2 -(B kilidi)-> C3 -(A tamponunda yer)-> C2
+[ 60089.649 ms] [SISTEM ] bütün iş parçacıkları kapandı
+
+================ ÖZET ================
+çalışma süresi           : 60.04 sn
+üretilen / biten öğe     : 209 / 199
+verim (biten öğe)        : 3.31 öğe/sn
+tampon işlemi            : 7.03 işlem/sn
+ort. üretici beklemesi   : 1138.854 ms/öğe
+ort. tüketici beklemesi  : 1402.265 ms/öğe
+toplam bloke süresi      : 526887.0 ms (2388 bekleme, iş parçacığı başına %97.5)
+1 sn üstü bloke olma     : 12 kez
+CPU kullanımı            : %0.84 (tek çekirdeğe göre)
+kilitlenme sayısı        : 594 (593.62 kez/dk), 792 geri alma
+tespit gecikmesi         : ort. 88.9 ms, en uzun 119.1 ms
+
+--- iş parçacıkları ---
+ad    tür         üretim  tüketim  kilit bek.(ms)  tampon bek.(ms)  ort.bek.(ms)  en uzun(ms)  bloke%
+P1    üretici         105        0         32807.2          26157.0       561.564       2391.6    98.2
+P2    üretici          96        0         32753.2          26309.0       615.232       2381.9    98.4
+P3    üretici           5        0           925.7          59060.5     11997.226      26700.1    99.9
+P4    üretici           3        0           680.2          59327.7     20002.618      59226.0    99.9
+C1    aktarıcı          1        1         56076.3           1623.5     57699.863        296.1    96.1
+C2    aktarıcı          1        1         44751.3          12988.6     57739.911        301.7    96.2
+C3    aktarıcı          3        3         54288.8           3389.2     19225.999        303.8    96.1
+C4    aktarıcı          2        2         53781.8           3951.3     28866.525        314.8    96.2
+C5    tüketici          0      199         58015.7              0.0       291.536       2179.2    96.6
+
+--- tamponlar ---
+A[5]: giren 206, çıkan 201, kalan 5, ortalama doluluk 4.94, öğe başına kalış 1464.14 ms, kilit çekişmesi 1201, aynı anda en çok 5 bekleyen
+B[5]: giren 10, çıkan 5, kalan 5, ortalama doluluk 4.99, öğe başına kalış 22078.96 ms, kilit çekişmesi 811, aynı anda en çok 4 bekleyen
+
+--- doğruluk kontrolü ---
+A tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+B tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+genel denge: üretilen 209 = biten 199 + tamponda 10 + elde 0 -> TAMAM
+
+ayrıntılı log: logs/deney3.log

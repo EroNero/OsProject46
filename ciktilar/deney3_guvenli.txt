@@ -1,0 +1,50 @@
+[     4.698 ms] [SISTEM ] tampon A boyut 5
+[     4.989 ms] [SISTEM ] tampon B boyut 5
+[     4.992 ms] [SISTEM ] P1>A 10 ms
+[     4.993 ms] [SISTEM ] P2>A 10 ms
+[     4.993 ms] [SISTEM ] P3>B 10 ms
+[     4.994 ms] [SISTEM ] P4>B 10 ms
+[     4.994 ms] [SISTEM ] A>C1>B 10 ms
+[     4.995 ms] [SISTEM ] A>C2>B 10 ms
+[     4.995 ms] [SISTEM ] B>C3>A 10 ms
+[     4.995 ms] [SISTEM ] B>C4>A 10 ms
+[     4.996 ms] [SISTEM ] A>C5 10 ms
+[     4.996 ms] [SISTEM ] süre 60 sn, iç içe kilit kapalı
+[     4.997 ms] [SISTEM ] yapısal analiz: A tamponu bir bağımlılık döngüsünün içinde
+[     6.183 ms] [SISTEM ] yapısal analiz: B tamponu bir bağımlılık döngüsünün içinde
+[ 60069.156 ms] [SISTEM ] bütün iş parçacıkları kapandı
+
+================ ÖZET ================
+çalışma süresi           : 60.05 sn
+üretilen / biten öğe     : 5642 / 5628
+verim (biten öğe)        : 93.72 öğe/sn
+tampon işlemi            : 369.14 işlem/sn
+ort. üretici beklemesi   : 32.078 ms/öğe
+ort. tüketici beklemesi  : 16.476 ms/öğe
+toplam bloke süresi      : 363506.1 ms (14665 bekleme, iş parçacığı başına %67.3)
+1 sn üstü bloke olma     : 0 kez
+CPU kullanımı            : %3.02 (tek çekirdeğe göre)
+kilitlenme sayısı        : 0 (0.00 kez/dk), 0 geri alma
+
+--- iş parçacıkları ---
+ad    tür         üretim  tüketim  kilit bek.(ms)  tampon bek.(ms)  ort.bek.(ms)  en uzun(ms)  bloke%
+P1    üretici        1930        0           978.0          38921.2        20.673        380.3    66.4
+P2    üretici        1947        0          1067.0          38524.9        20.335        253.6    65.9
+P3    üretici         907        0           242.3          50237.0        55.655        480.1    84.1
+P4    üretici         858        0           167.3          50844.7        59.455        789.7    85.0
+C1    aktarıcı        945      946           132.2          49441.5        52.404        610.4    82.6
+C2    aktarıcı        899      900           340.6          49930.1        55.856        566.8    83.7
+C3    aktarıcı       1806     1807           817.5          39866.7        22.515        488.7    67.8
+C4    aktarıcı       1796     1797          1267.8          39342.0        22.599        452.2    67.6
+C5    tüketici          0     5628          1385.2              0.0         0.246        253.6     2.3
+
+--- tamponlar ---
+A[5]: giren 7479, çıkan 7474, kalan 5, ortalama doluluk 4.96, öğe başına kalış 39.79 ms, kilit çekişmesi 3714, aynı anda en çok 4 bekleyen
+B[5]: giren 3609, çıkan 3604, kalan 5, ortalama doluluk 4.98, öğe başına kalış 82.96 ms, kilit çekişmesi 893, aynı anda en çok 3 bekleyen
+
+--- doğruluk kontrolü ---
+A tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+B tamponu: sayı ve toplam eşitliği TAMAM, karşılıklı dışlama ihlali 0
+genel denge: üretilen 5642 = biten 5628 + tamponda 10 + elde 4 -> TAMAM
+
+ayrıntılı log: logs/deney3_guvenli.log
