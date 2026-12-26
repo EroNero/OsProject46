@@ -11,6 +11,11 @@
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <sys/stat.h>
+#endif
 
 // yapı büyük olduğu için yığına değil buraya koyduk sıfırlanmış geliyor
 static Sistem sistem;
@@ -24,7 +29,9 @@ static void ctrl_c(int sinyal)
 // configs/deney1.cfg verilince logs/deney1.log üretir
 static void log_adi_yap(const char *ayar, char *hedef, size_t boyut)
 {
-    const char *ad = strrchr(ayar, '/');
+    const char *s1 = strrchr(ayar, '/');
+    const char *s2 = strrchr(ayar, '\\');
+    const char *ad = (s1 && s2) ? (s1 > s2 ? s1 : s2) : (s1 ? s1 : s2);
     ad = ad ? ad + 1 : ayar;
     const char *nokta = strrchr(ad, '.');
     int uzunluk = nokta ? (int)(nokta - ad) : (int)strlen(ad);
@@ -94,6 +101,10 @@ int main(int argc, char **argv)
     char log_adi[512];
     Sistem *s = &sistem;
 
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
+
     if (argc != 2 + sessiz) {
         fprintf(stderr, "kullanım: %s [-s] ayar_dosyası\n"
                         "  -s  terminale sadece önemli olayları bas\n", argv[0]);
@@ -103,6 +114,11 @@ int main(int argc, char **argv)
 
     if (ayar_oku(ayar, s) != 0)
         return 1;
+#ifdef _WIN32
+    _mkdir("logs");
+#else
+    mkdir("logs", 0755);
+#endif
     log_adi_yap(ayar, log_adi, sizeof log_adi);
     saat_baslat();
     if (log_baslat(log_adi, sessiz) != 0)

@@ -1,7 +1,7 @@
 #ifndef TYPES_H
 #define TYPES_H
 
-#include <pthread.h>
+#include "compat.h"
 #include <stdatomic.h>
 
 #define MAKS_TAMPON 16

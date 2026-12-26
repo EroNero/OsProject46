@@ -23,6 +23,14 @@ figcaption, .tablo { font-size: 9.5pt; color: #444; }
 .kapak .ad { font-size: 25pt; font-weight: bold; color: #1f4e79; line-height: 1.25; }
 .kapak table { width: 75%; margin: 0 auto; font-size: 11.5pt; }
 svg text { font: 13px Calibri, "Segoe UI", sans-serif; fill: #1a1a1a; }
+.grafik { border: 1px solid #d5dde6; border-radius: 4px; background: #fbfcfe; }
+.grafik .lejant { font-size: 11.5px; fill: #333; }
+.grafik .panel-baslik { font-size: 12px; font-weight: bold; fill: #1f4e79; }
+.grafik .eksen { font-size: 10px; fill: #666; }
+.grafik .etiket { font-size: 10.5px; fill: #444; }
+.grafik .deger { font-size: 11px; font-weight: bold; fill: #1a1a1a; }
+.grafik .deger-k { fill: #8f1616; }
+.grafik .deger-g { fill: #1f4e79; }
 </style>
 </head>
 <body>
@@ -246,5 +254,78 @@ svg text { font: 13px Calibri, "Segoe UI", sans-serif; fill: #1a1a1a; }
 <p>Ayar dosyasıyla yönetilen, çok iş parçacıklı bir üretici – tüketici sistemi ve ona eşlik eden bir kilitlenme dedektörü geliştirildi. Beş deneyde ve ek doğrulama testlerinde veri kaybı, veri yarışı veya karşılıklı dışlama ihlali görülmedi.</p>
 <p>Deneylerden üç sonuç çıktı. Birincisi, kritik bölgeler kısa tutulduğunda sistem 20 iş parçacığıyla kuramsal sınırın %95'ine ulaştı. İkincisi, verimi en yavaş halka belirler ve hızlı tarafa kaynak eklemek işe yaramaz. Üçüncüsü, kilitlenmeyi bulup çözmek sistemi durmaktan kurtarır ama tut ve bekle koşulunu baştan ortadan kaldırmanın yerini tutmaz.</p>
 <p>Proje sırasında en öğretici kısım, kilitlenmeyi bulmanın çözmekten daha kolay olduğunu görmekti. Kurban seçimindeki iki hata ancak denemelerin çıktıları incelenince fark edildi. Sistem ileride, bekleyenlerin sırayla uyandırılması ve tarama aralığının ayar dosyasından verilebilmesiyle geliştirilebilir.</p>
+<figure>
+<svg class="grafik" width="600" height="208" viewBox="0 0 600 208">
+  <!-- Lejant -->
+  <rect x="148" y="11" width="11" height="11" rx="2" fill="#a61b1b"/>
+  <text class="lejant" x="164" y="20.5">İç içe kilit (kilitlenmeli)</text>
+  <rect x="318" y="11" width="11" height="11" rx="2" fill="#1f4e79"/>
+  <text class="lejant" x="334" y="20.5">Tek kilit (güvenli)</text>
+
+  <!-- Panel 1: Verim (öğe/sn), max=100, y: 64..176 (h=112) -->
+  <text class="panel-baslik" x="110" y="42" text-anchor="middle">Verim (öğe/sn)</text>
+  <g stroke="#e4eaf1" stroke-width="1">
+    <line x1="40" y1="64" x2="180" y2="64"/>
+    <line x1="40" y1="92" x2="180" y2="92"/>
+    <line x1="40" y1="120" x2="180" y2="120"/>
+    <line x1="40" y1="148" x2="180" y2="148"/>
+  </g>
+  <line x1="40" y1="176" x2="180" y2="176" stroke="#8a99a8" stroke-width="1.2"/>
+  <g class="eksen" text-anchor="end">
+    <text x="35" y="67.5">100</text>
+    <text x="35" y="123.5">50</text>
+    <text x="35" y="179.5">0</text>
+  </g>
+  <rect x="64" y="172" width="36" height="4" rx="1.5" fill="#a61b1b"/>
+  <text class="deger deger-k" x="82" y="166" text-anchor="middle">3,3</text>
+  <rect x="118" y="71.1" width="36" height="104.9" rx="1.5" fill="#1f4e79"/>
+  <text class="deger deger-g" x="136" y="65" text-anchor="middle">93,7</text>
+  <text class="etiket" x="82" y="193" text-anchor="middle">İç içe</text>
+  <text class="etiket" x="136" y="193" text-anchor="middle">Tek kilit</text>
+
+  <!-- Panel 2: Kilitlenme (adet), max=600, y: 64..176 (h=112) -->
+  <text class="panel-baslik" x="310" y="42" text-anchor="middle">Kilitlenme (adet)</text>
+  <g stroke="#e4eaf1" stroke-width="1">
+    <line x1="240" y1="64" x2="380" y2="64"/>
+    <line x1="240" y1="92" x2="380" y2="92"/>
+    <line x1="240" y1="120" x2="380" y2="120"/>
+    <line x1="240" y1="148" x2="380" y2="148"/>
+  </g>
+  <line x1="240" y1="176" x2="380" y2="176" stroke="#8a99a8" stroke-width="1.2"/>
+  <g class="eksen" text-anchor="end">
+    <text x="235" y="67.5">600</text>
+    <text x="235" y="123.5">300</text>
+    <text x="235" y="179.5">0</text>
+  </g>
+  <rect x="264" y="65.1" width="36" height="110.9" rx="1.5" fill="#a61b1b"/>
+  <text class="deger deger-k" x="282" y="59" text-anchor="middle">594</text>
+  <rect x="318" y="174.5" width="36" height="1.5" fill="#1f4e79"/>
+  <text class="deger deger-g" x="336" y="169" text-anchor="middle">0</text>
+  <text class="etiket" x="282" y="193" text-anchor="middle">İç içe</text>
+  <text class="etiket" x="336" y="193" text-anchor="middle">Tek kilit</text>
+
+  <!-- Panel 3: Bloke olma oranı (%), max=100, y: 64..176 (h=112) -->
+  <text class="panel-baslik" x="510" y="42" text-anchor="middle">Bloke olma oranı (%)</text>
+  <g stroke="#e4eaf1" stroke-width="1">
+    <line x1="440" y1="64" x2="580" y2="64"/>
+    <line x1="440" y1="92" x2="580" y2="92"/>
+    <line x1="440" y1="120" x2="580" y2="120"/>
+    <line x1="440" y1="148" x2="580" y2="148"/>
+  </g>
+  <line x1="440" y1="176" x2="580" y2="176" stroke="#8a99a8" stroke-width="1.2"/>
+  <g class="eksen" text-anchor="end">
+    <text x="435" y="67.5">100</text>
+    <text x="435" y="123.5">50</text>
+    <text x="435" y="179.5">0</text>
+  </g>
+  <rect x="464" y="66.8" width="36" height="109.2" rx="1.5" fill="#a61b1b"/>
+  <text class="deger deger-k" x="482" y="60.5" text-anchor="middle">%97,5</text>
+  <rect x="518" y="100.6" width="36" height="75.4" rx="1.5" fill="#1f4e79"/>
+  <text class="deger deger-g" x="536" y="94.5" text-anchor="middle">%67,3</text>
+  <text class="etiket" x="482" y="193" text-anchor="middle">İç içe</text>
+  <text class="etiket" x="536" y="193" text-anchor="middle">Tek kilit</text>
+</svg>
+<figcaption>Şekil 5. Deney 3'te kilitlenmeli (iç içe kilit) ve güvenli (tek kilit) durumların karşılaştırılması (Tablo 2 verileri)</figcaption>
+</figure>
 </body>
 </html>

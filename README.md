@@ -6,15 +6,16 @@ Ayar dosyasında tanımlanan üretici ve tüketici iş parçacıkları sınırl�
 
 ## Derleme ve çalıştırma
 
-Linux veya WSL üzerinde `gcc` ve `make` yeterlidir (`sudo apt install build-essential`).
+Linux / WSL (`gcc` + `make`) veya Windows (MinGW `gcc` + `mingw32-make` / GNU `make`, ya da MSVC `CC=cl`) üzerinde ek bir kütüphane gerekmeden doğrudan derlenir.
 
 ```
-make                                   # derler, bin/osproje oluşur
+make                                   # Linux/WSL: bin/osproje oluşur
+mingw32-make                           # Windows (MinGW): bin/osproje.exe oluşur
 make run                               # ödevdeki örnek ayarla çalıştırır (20 sn)
-./bin/osproje configs/deney3.cfg       # istenen ayarla çalıştırır
+./bin/osproje configs/deney3.cfg       # istenen ayarla çalıştırır (Windows: bin\osproje.exe)
 ./bin/osproje -s configs/deney3.cfg    # terminale sadece önemli olayları basar
 make deneyler                          # 5 deneyi aynı anda çalıştırır (60 sn)
-make tsan                              # yarış durumu kontrolü için ThreadSanitizer sürümü
+make tsan                              # yarış durumu kontrolü için ThreadSanitizer sürümü (Linux/WSL)
 make clean
 ```
 

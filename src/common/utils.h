@@ -1,6 +1,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+#include "compat.h"
 #include <time.h>
 
 // program açık mı bilgisi ctrl c gelince de 0 oluyor
