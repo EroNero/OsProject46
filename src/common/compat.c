@@ -1,3 +1,5 @@
+// windowsta pthread yok o yüzden kullandığımız fonksiyonları burada kendimiz yazdık
+// linuxta bu kısım derlenmiyor gerçek pthread kullanılıyor
 #ifdef _WIN32
 
 #include "compat.h"
@@ -6,11 +8,13 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+// _beginthreadex tek parametre veriyor o yüzden fonksiyonla argümanını birlikte taşıyoruz
 typedef struct {
     void *(*fn)(void *);
     void *arg;
 } ThreadBaslat;
 
+// windowsun istediği fonksiyon tipi pthreadinkinden farklı araya bu giriyor
 static unsigned __stdcall thread_sarmal(void *p)
 {
     ThreadBaslat b = *(ThreadBaslat *)p;
@@ -19,6 +23,8 @@ static unsigned __stdcall thread_sarmal(void *p)
     return 0;
 }
 
+// bitiş saatine kaç ms kaldığını bulur çünkü windows saat değil süre istiyor
+// ileri_zaman ile aynı sayacı okuyor yoksa iki saat birbirini tutmaz
 static DWORD kalan_ms(const struct timespec *son)
 {
     LARGE_INTEGER simdi, frekans;
@@ -33,6 +39,7 @@ static DWORD kalan_ms(const struct timespec *son)
 
     if (fark_ns <= 0)
         return 0;
+    // yukarı yuvarlıyoruz yoksa 1 ms den az kalınca 0 çıkar ve erken vazgeçeriz
     return (DWORD)((fark_ns + 999999LL) / 1000000LL);
 }
 
@@ -45,6 +52,7 @@ int pthread_create(pthread_t *tid, const void *attr, void *(*fn)(void *), void *
     b->fn = fn;
     b->arg = arg;
 
+    // CreateThread yerine bunu kullanıyoruz c kütüphanesini de iş parçacığına hazırlıyor
     uintptr_t h = _beginthreadex(NULL, 0, thread_sarmal, b, 0, NULL);
     if (h == 0) {
         int err = errno ? errno : EAGAIN;
@@ -55,6 +63,7 @@ int pthread_create(pthread_t *tid, const void *attr, void *(*fn)(void *), void *
     return 0;
 }
 
+// dönüş değerini hiçbir yerde kullanmıyoruz o yüzden ret boş kalıyor
 int pthread_join(pthread_t tid, void **ret)
 {
     (void)ret;
@@ -63,6 +72,8 @@ int pthread_join(pthread_t tid, void **ret)
     return 0;
 }
 
+// windowsun srw kilidinde süreli bekleme yok ama bize timedlock lazım
+// o yüzden asıl kilit locked değişkeni srw sadece onu koruyor
 int pthread_mutex_init(pthread_mutex_t *m, const void *attr)
 {
     (void)attr;
@@ -72,6 +83,7 @@ int pthread_mutex_init(pthread_mutex_t *m, const void *attr)
     return 0;
 }
 
+// srw kilidi ve koşul değişkeni windowsta ayrıca silinmiyor
 int pthread_mutex_destroy(pthread_mutex_t *m)
 {
     (void)m;
@@ -81,6 +93,8 @@ int pthread_mutex_destroy(pthread_mutex_t *m)
 int pthread_mutex_lock(pthread_mutex_t *m)
 {
     AcquireSRWLockExclusive(&m->srw);
+    // uyurken srw bırakılıyor uyanınca geri alınıyor
+    // while çünkü biz uyanana kadar kilidi başkası kapmış olabilir
     while (m->locked)
         SleepConditionVariableSRW(&m->cv, &m->srw, INFINITE, 0);
     m->locked = 1;
@@ -88,6 +102,7 @@ int pthread_mutex_lock(pthread_mutex_t *m)
     return 0;
 }
 
+// kilit doluysa hiç beklemeden EBUSY döner
 int pthread_mutex_trylock(pthread_mutex_t *m)
 {
     AcquireSRWLockExclusive(&m->srw);
@@ -98,6 +113,7 @@ int pthread_mutex_trylock(pthread_mutex_t *m)
     return r;
 }
 
+// kilidi en geç verilen saate kadar bekler alamazsa ETIMEDOUT döner
 int pthread_mutex_timedlock(pthread_mutex_t *m, const struct timespec *son)
 {
     AcquireSRWLockExclusive(&m->srw);
@@ -109,6 +125,7 @@ int pthread_mutex_timedlock(pthread_mutex_t *m, const struct timespec *son)
         }
         if (!SleepConditionVariableSRW(&m->cv, &m->srw, rem, 0) &&
             GetLastError() == ERROR_TIMEOUT) {
+            // süre bitti ama kilit tam o anda boşaldıysa yine de alıyoruz
             if (!m->locked)
                 break;
             ReleaseSRWLockExclusive(&m->srw);
@@ -120,6 +137,7 @@ int pthread_mutex_timedlock(pthread_mutex_t *m, const struct timespec *son)
     return 0;
 }
 
+// kilidi boşa çıkarır ve bekleyenlerden birini uyandırır
 int pthread_mutex_unlock(pthread_mutex_t *m)
 {
     AcquireSRWLockExclusive(&m->srw);
@@ -148,8 +166,11 @@ int pthread_cond_signal(pthread_cond_t *c)
     return 0;
 }
 
+// kilidi bırakıp sinyal bekler dönmeden önce kilidi geri alır
 int pthread_cond_timedwait(pthread_cond_t *c, pthread_mutex_t *m, const struct timespec *son)
 {
+    // srw elimizdeyken bırakıyoruz ki uykuya geçene kadar kimse araya giremesin
+    // yoksa o arada gelen sinyali kaçırırdık
     AcquireSRWLockExclusive(&m->srw);
     m->locked = 0;
     WakeConditionVariable(&m->cv);
@@ -158,6 +179,7 @@ int pthread_cond_timedwait(pthread_cond_t *c, pthread_mutex_t *m, const struct t
     BOOL ok = rem > 0 ? SleepConditionVariableSRW(c, &m->srw, rem, 0) : FALSE;
     int zaman_asimi = !ok && (rem == 0 || GetLastError() == ERROR_TIMEOUT);
 
+    // süre dolmuş olsa bile kilidi almadan dönmüyoruz gerçek pthread de böyle
     while (m->locked)
         SleepConditionVariableSRW(&m->cv, &m->srw, INFINITE, 0);
     m->locked = 1;
@@ -166,5 +188,6 @@ int pthread_cond_timedwait(pthread_cond_t *c, pthread_mutex_t *m, const struct t
 }
 
 #else
+// dosya tamamen boş kalırsa bazı derleyiciler uyarı veriyor
 typedef int compat_unused_tu;
 #endif

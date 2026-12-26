@@ -100,7 +100,7 @@ double cpu_ms(void)
 }
 
 // sleep saniyeyle çalışıyor bize ms lazım o yüzden nanosleep var
-// uzun uykuları parçalara uyuyoruz ki program kapanırken beklemeyelim
+// uzun uykuları parça parça uyuyoruz ki program kapanırken beklemeyelim
 void uyku_ms(int ms)
 {
     while (ms > 0 && calisiyor_mu()) {
