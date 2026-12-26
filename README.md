@@ -6,10 +6,10 @@ Ayar dosyasında tanımlanan üretici ve tüketici iş parçacıkları sınırl�
 
 ## Derleme ve çalıştırma
 
-Linux / WSL (`gcc` + `make`) veya Windows (MinGW `gcc` + `mingw32-make` / GNU `make`, ya da MSVC `CC=cl`) üzerinde ek bir kütüphane gerekmeden doğrudan derlenir.
+Linux / WSL (`gcc` + `make`), macOS (Xcode komut satırı araçları) veya Windows (MinGW `gcc` + `mingw32-make` / GNU `make`, ya da MSVC `CC=cl`) üzerinde ek bir kütüphane gerekmeden doğrudan derlenir.
 
 ```
-make                                   # Linux/WSL: bin/osproje oluşur
+make                                   # Linux/WSL/macOS: bin/osproje oluşur
 mingw32-make                           # Windows (MinGW): bin/osproje.exe oluşur
 make run                               # ödevdeki örnek ayarla çalıştırır (20 sn)
 ./bin/osproje configs/deney3.cfg       # istenen ayarla çalıştırır (Windows: bin\osproje.exe)

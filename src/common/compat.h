@@ -72,6 +72,11 @@ int pthread_cond_timedwait(pthread_cond_t *c, pthread_mutex_t *m, const struct t
 #include <pthread.h>
 #define FMT_PRINTF(a, b) __attribute__((format(printf, a, b)))
 
+// macosta bu fonksiyon yok compat.c de kendimiz yazdık
+#ifdef __APPLE__
+int pthread_mutex_timedlock(pthread_mutex_t *m, const struct timespec *son);
+#endif
+
 #endif
 
 #endif

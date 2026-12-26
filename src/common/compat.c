@@ -187,6 +187,34 @@ int pthread_cond_timedwait(pthread_cond_t *c, pthread_mutex_t *m, const struct t
     return zaman_asimi ? ETIMEDOUT : 0;
 }
 
+#elif defined(__APPLE__)
+
+#include "compat.h"
+
+#include <errno.h>
+#include <time.h>
+
+#define DENEME_ARALIGI_NS 100000L   // 0.1 ms
+
+// macosta pthread var ama timedlock yok o yüzden sadece onu yazıyoruz
+// kilidi kısa aralıklarla deniyoruz arada uyuduğumuz için işlemciyi boşuna yormuyor
+int pthread_mutex_timedlock(pthread_mutex_t *m, const struct timespec *son)
+{
+    int r;
+    while ((r = pthread_mutex_trylock(m)) == EBUSY) {
+        // ileri_zaman ile aynı saat olmak zorunda
+        struct timespec simdi;
+        clock_gettime(CLOCK_REALTIME, &simdi);
+        if (simdi.tv_sec > son->tv_sec ||
+            (simdi.tv_sec == son->tv_sec && simdi.tv_nsec >= son->tv_nsec))
+            return ETIMEDOUT;
+
+        struct timespec ara = { 0, DENEME_ARALIGI_NS };
+        nanosleep(&ara, NULL);
+    }
+    return r;
+}
+
 #else
 // dosya tamamen boş kalırsa bazı derleyiciler uyarı veriyor
 typedef int compat_unused_tu;
